@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using the Toastie CLI</title>
+  <meta name="description" content="How to create a mod, build it, and load it into the game with the Toastie CLI.">
+  <link rel="canonical" href="https://toastieloader.github.io/docs/cli.html">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="../"><img src="../assets/toastie-64.png" alt=""><span>Toastie</span></a>
+    <nav>
+      <a href="../mods.html">Mods</a>
+      <a href="install.html">Install</a>
+      <a href="cli.html" aria-current="page">CLI</a>
+      <a href="mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell doc">
+  <aside>
+    <h4>Docs</h4>
+    <a href="install.html">Install</a>
+    <a href="cli.html" aria-current="page">The CLI</a>
+    <a href="mod-api.html">Writing a mod</a>
+  </aside>
+
+  <article>
+    <h1>The CLI</h1>
+    <p>The CLI is a single exe that makes mods. It comes with the <a href="https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe">setup program</a>: tick the CLI box and it is installed in a <code>cli</code> folder inside your Toastie folder and that folder is added to your PATH, so <code>toastie</code> works in any terminal. Open a new terminal after installing so the change is picked up.</p>
+    <p>If you only want the CLI, get <code>toastie.exe</code> from the <a href="https://github.com/toastieloader/cli/releases/latest">CLI releases</a> and put it anywhere, then call it by its full path.</p>
+
+    <h2>Set it up once</h2>
+    <pre><code>toastie config set loaderDir "%LOCALAPPDATA%\Toastie\loader"
+toastie config set gameExe "C:\Program Files (x86)\Steam\steamapps\common\Toast Flipper\Toast Flipper.exe"</code></pre>
+    <p><code>loaderDir</code> is the folder where <code>Toastie.exe</code> lives. The CLI puts mods in its <code>mods</code> folder when you use <code>dev</code> or <code>install</code>. These settings are saved in <code>%USERPROFILE%\.toastie.json</code>.</p>
+
+    <h2>Commands</h2>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>toastie create name</code></td><td>Makes a new mod folder with a script, a settings page, an image and a README.</td></tr>
+      <tr><td><code>toastie build</code></td><td>Packs the mod into <code>dist\name.tfm</code>.</td></tr>
+      <tr><td><code>toastie dev</code></td><td>Packs the mod into Toastie and starts the game.</td></tr>
+      <tr><td><code>toastie install file.tfm</code></td><td>Copies mods into Toastie for you.</td></tr>
+      <tr><td><code>toastie config</code></td><td>Shows or changes your settings.</td></tr>
+    </table>
+
+    <h2>create</h2>
+    <pre><code>toastie create my-mod
+toastie create my-mod --title "My Mod" --author "You" --description "What it does"
+toastie create my-mod --dir C:\mods\my-mod</code></pre>
+    <p>It takes your git name for the author if you have one, and makes a title out of the folder name. Use <code>--force</code> if you want to write into a folder that already has files in it.</p>
+
+    <h2>build</h2>
+    <p>With no arguments it packs the folder you are in. If you are in a folder with several mods inside <code>mods\</code>, it packs all of them.</p>
+    <pre><code>toastie build
+toastie build my-mod other-mod
+toastie build --out C:\Games\Toastie\mods</code></pre>
+    <p>Any script with a typo is reported with its file name, so you know what to fix before the game starts.</p>
+
+    <h2>dev</h2>
+    <p>This is the one you use while making a mod. It packs the mod, drops it into Toastie and opens the game. If the game is already open through Toastie, run <code>toastie build</code> and press <strong>Restart</strong> on the Mods screen instead.</p>
+    <pre><code>toastie dev
+toastie dev my-mod --no-launch
+toastie dev --loader D:\Toastie</code></pre>
+
+    <h2>install</h2>
+    <pre><code>toastie install lights-out.tfm
+toastie install dist\*.tfm --loader D:\Toastie</code></pre>
+    <p>Every file is opened and checked first, so a damaged download is refused instead of sitting in <code>mods</code> and failing in the game. A mod copied in while the game is open loads when you press <strong>Restart</strong> on the Mods screen, or on the next start.</p>
+
+    <h2>Exit codes</h2>
+    <p><code>0</code> means it worked. <code>1</code> means something failed, and the message tells you what.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Fan project, not connected to Lonos Games.</div>
+    <nav><a href="https://github.com/toastieloader/cli">CLI on GitHub</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

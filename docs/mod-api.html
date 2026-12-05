@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing a mod for Toast Flipper</title>
+  <meta name="description" content="The mod folder, the info header, the settings page and the assets a mod can use.">
+  <link rel="canonical" href="https://toastieloader.github.io/docs/mod-api.html">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="../"><img src="../assets/toastie-64.png" alt=""><span>Toastie</span></a>
+    <nav>
+      <a href="../mods.html">Mods</a>
+      <a href="install.html">Install</a>
+      <a href="cli.html">CLI</a>
+      <a href="mod-api.html" aria-current="page">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell doc">
+  <aside>
+    <h4>Docs</h4>
+    <a href="install.html">Install</a>
+    <a href="cli.html">The CLI</a>
+    <a href="mod-api.html" aria-current="page">Writing a mod</a>
+    <h4 style="margin-top:18px">On this page</h4>
+    <a href="#folder">The folder</a>
+    <a href="#header">Info header</a>
+    <a href="#m">What your script gets</a>
+    <a href="#returns">What it returns</a>
+    <a href="#settings">Settings</a>
+    <a href="#assets">Images and sound</a>
+  </aside>
+
+  <article>
+    <h1>Writing a mod</h1>
+    <p>A mod is a folder with a script in it. The CLI packs the folder into one file, and Toastie runs that file inside the game.</p>
+
+    <h2 id="folder">The folder</h2>
+    <pre><code>my-mod/
+  main.js          the script that starts the mod
+  src/*.js         other scripts, loaded before main.js
+  assets/*         images, sound and text
+  ABOUT.md         the About tab on the mod page
+  CHANGELOG.md     the Changelog tab</code></pre>
+
+    <h2 id="header">Info header</h2>
+    <p>The first lines of <code>main.js</code> are read when you build, and shown on the mod's page in the game.</p>
+    <pre><code>// @name My Mod
+// @author You
+// @version 1.0.0
+// @description What it does, in one line.
+// @icon assets/icon.png</code></pre>
+    <p><code>@icon</code> is optional and has to be a file in the folder. If you leave it out, the mod shows the Toastie logo.</p>
+
+    <h2 id="m">What your script gets</h2>
+    <table>
+      <tr><th>Name</th><th>What it is</th></tr>
+      <tr><td><code>m.game</code></td><td>The running game, for anything you want to change.</td></tr>
+      <tr><td><code>m.openMenu()</code></td><td>Opens the Mods screen.</td></tr>
+      <tr><td><code>m.settings.get(key, fallback)</code></td><td>The saved value of a setting.</td></tr>
+      <tr><td><code>m.settings.set(key, value)</code></td><td>Saves a value from the mod.</td></tr>
+      <tr><td><code>m.settings.all()</code></td><td>All saved values for this mod.</td></tr>
+      <tr><td><code>m.assets.get(path)</code></td><td>A link to one of your packed files, ready to use.</td></tr>
+      <tr><td><code>m.assets.list()</code></td><td>Every packed file path.</td></tr>
+    </table>
+    <p>A mod can take its time. If <code>main.js</code> returns a promise, Toastie waits for it before showing the mod as loaded.</p>
+
+    <h2 id="returns">What it returns</h2>
+    <pre><code>return {
+  title: 'My Mod',
+  settings: [ /* see below */ ],
+  setEnabled(on) { /* Enable and Disable on the mod page */ },
+  onSettingChange(key, value, all) { /* a setting was changed */ },
+  dispose() { /* optional, runs before the mod is removed */ },
+};</code></pre>
+    <p>All of these are optional. A mod with only a title works fine.</p>
+
+    <h2 id="settings">Settings</h2>
+    <p>Return a <code>settings</code> list and the mod gets a gear button on its page. Each entry has a key, a type, a label and a tab. Settings with the same tab end up together, in the order you list them. The game remembers the values between launches.</p>
+    <table>
+      <tr><th>Type</th><th>Extra fields</th></tr>
+      <tr><td><code>text</code></td><td><code>default</code>, and <code>placeholder</code> if you want one</td></tr>
+      <tr><td><code>checkbox</code></td><td><code>default</code> as true or false</td></tr>
+      <tr><td><code>slider</code></td><td><code>min</code>, <code>max</code>, <code>step</code>, <code>default</code></td></tr>
+      <tr><td><code>dropdown</code></td><td><code>options</code> and <code>default</code></td></tr>
+    </table>
+    <pre><code>settings: [
+  { key: 'loud', type: 'checkbox', tab: 'General', label: 'All caps', default: false,
+    description: 'Shown under the control.' },
+  { key: 'scale', type: 'slider', tab: 'Look', label: 'Scale',
+    min: 50, max: 200, step: 5, default: 100 },
+  { key: 'flavour', type: 'dropdown', tab: 'Look', label: 'Flavour', default: 'honey',
+    options: [{ value: 'honey', label: 'Honey' }, { value: 'jam', label: 'Jam' }] },
+]</code></pre>
+    <p>You can leave the type out. <code>options</code> means a dropdown, <code>min</code> and <code>max</code> mean a slider, a true or false <code>default</code> means a checkbox, and anything else is text.</p>
+
+    <h2 id="assets">Images and sound</h2>
+    <p>Every file that is not a script and not one of the two markdown pages is packed with the mod, and you get a link you can use like a normal URL.</p>
+    <pre><code>img.src = m.assets.get('assets/icon.png');
+const text = await (await fetch(m.assets.get('assets/hello.txt'))).text();
+new Audio(m.assets.get('assets/blip.mp3')).play();</code></pre>
+    <p>Only pack what the mod needs. Every file makes the download bigger for everyone.</p>
+
+    <h2>While you work</h2>
+    <pre><code>toastie create my-mod
+cd my-mod
+toastie dev</code></pre>
+    <p><code>toastie dev</code> packs the mod again and starts the game, so close the game before each try. If the game is already open through Toastie, run <code>toastie build</code> and press <strong>Restart</strong> at the bottom of the Mods screen instead. That reads the mods folder again without closing the game.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Fan project, not connected to Lonos Games.</div>
+    <nav><a href="../mods.html">Mods</a><a href="cli.html">The CLI</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

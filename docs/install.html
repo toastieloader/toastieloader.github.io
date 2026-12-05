@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to install Toastie</title>
+  <meta name="description" content="Run the setup program, choose a folder, start the game from the shortcut, and add mods from Browse or the mods page.">
+  <link rel="canonical" href="https://toastieloader.github.io/docs/install.html">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="../"><img src="../assets/toastie-64.png" alt=""><span>Toastie</span></a>
+    <nav>
+      <a href="../mods.html">Mods</a>
+      <a href="install.html" aria-current="page">Install</a>
+      <a href="cli.html">CLI</a>
+      <a href="mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell doc">
+  <aside>
+    <h4>Docs</h4>
+    <a href="install.html" aria-current="page">Install</a>
+    <a href="cli.html">The CLI</a>
+    <a href="mod-api.html">Writing a mod</a>
+  </aside>
+
+  <article>
+    <h1>Install</h1>
+    <p>Toastie lives in its own folder, outside the game. Nothing is patched, so the game on Steam stays exactly as it is.</p>
+
+    <h2>With the setup program</h2>
+    <ol>
+      <li>Download <a href="https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe">ToastieSetup.exe</a> and run it.</li>
+      <li>Pick a folder. The default is <code>%LOCALAPPDATA%\Toastie</code>, which is inside your own user folder, so nothing needs an administrator password. You can change it.</li>
+      <li>Tick what you want: Toastie, the CLI for making mods, a Start menu shortcut, a desktop shortcut.</li>
+      <li>Press Install. It downloads the newest build from GitHub, sets up the shortcuts, and puts <code>toastie</code> on your PATH if you picked the CLI.</li>
+    </ol>
+    <p>Toastie goes in a <code>loader</code> folder inside the one you picked, with its <code>mods</code> folder next to it. The CLI goes in a <code>cli</code> folder beside that. They are kept apart because <code>Toastie.exe</code> and <code>toastie.exe</code> are the same file name to Windows, so one would write over the other.</p>
+    <p>Then open the Toastie shortcut. Right click <strong>Shop</strong> on the title screen and it becomes <strong>Mods</strong>. Left click it to open the list, where the Browse tab lists every mod on the <a href="../mods.html">mods page</a>.</p>
+
+    <h2>Adding mods</h2>
+    <p>The easy way is inside the game. Open the Mods screen and switch to <strong>Browse</strong>: every mod from the <a href="../mods.html">mods page</a> is listed there. Press <strong>Get</strong> and the file is saved to your mods folder, with the button counting the download as it goes.</p>
+    <p>A mod installed this way is not loaded until the game starts again. Press <strong>Restart</strong> at the bottom of the Mods screen, beside Back to menu, and Toastie starts the game again with the new mod in place.</p>
+    <p>You can also put <code>.tfm</code> files in the <code>mods</code> folder inside the <code>loader</code> folder by hand. Download them from the <a href="../mods.html">mods page</a>, where the buttons give you the file directly, and start the game from Toastie.</p>
+
+    <h2>Without the installer</h2>
+    <p>You can also do it by hand. Get <code>Toastie.exe</code> from the <a href="https://github.com/toastieloader/toastie/releases/latest">loader releases</a>, put it in a folder, and make a <code>mods</code> folder next to it.</p>
+
+    <h2>Turning it off</h2>
+    <p>The setup program puts Toastie Loader in Settings, Apps, Installed apps. Click the three dots next to it and choose Uninstall. It asks once, then removes the shortcuts, the folder and the mods inside it.</p>
+    <p>If you installed by hand instead, delete the Toastie folder and the shortcuts. Starting Toast Flipper from Steam has always been the normal game, so there is nothing else to undo.</p>
+
+    <h2>If something is wrong</h2>
+    <table>
+      <tr><th>What happens</th><th>What to do</th></tr>
+      <tr><td>The setup program closes with a message</td><td>The reason is written to <code>%TEMP%\toastie-installer.log</code>. A failed download usually means something blocked github.com.</td></tr>
+      <tr><td>Toastie says the game is already running</td><td>Close the game, then start Toastie again.</td></tr>
+      <tr><td>Toastie cannot find the game</td><td>Your copy is not in the usual Steam place. Add this to <code>toastie.config.json</code> next to the exe: <code>{ "gameExe": "D:\...\Toast Flipper.exe" }</code></td></tr>
+      <tr><td>A mod shows as Failed</td><td>That mod is broken or made for a newer Toastie. Remove it and the rest still load.</td></tr>
+      <tr><td>A mod says it was saved but is not in the list</td><td>Press <strong>Restart</strong> at the bottom of the Mods screen. A mod installed while the game is open loads on that restart.</td></tr>
+    </table>
+
+    <div class="callout">
+      Mods run inside the game with your permissions, so only install mods you trust. The buttons on the mods page download the file directly from our releases.
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Fan project, not connected to Lonos Games.</div>
+    <nav><a href="https://github.com/toastieloader/installer">Installer on GitHub</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

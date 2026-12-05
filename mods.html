@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mods for Toast Flipper</title>
+  <meta name="description" content="Every mod for Toast Flipper, with what it does, what changed and a direct download.">
+  <link rel="canonical" href="https://toastieloader.github.io/mods.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:url" content="https://toastieloader.github.io/mods.html">
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="./">
+      <img src="assets/toastie-64.png" alt="">
+      <span>Toastie</span>
+    </a>
+    <nav>
+      <a href="mods.html" aria-current="page">Mods</a>
+      <a href="docs/install.html">Install</a>
+      <a href="docs/cli.html">CLI</a>
+      <a href="docs/mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <section class="mods-head">
+    <h1>Mods</h1>
+    <p class="sub">
+      Press Download, or press Get inside the game. Either way the file lands in
+      the <code>mods</code> folder, and Restart on the Mods screen loads it.
+    </p>
+
+    <div class="search">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M16.5 16.5 21 21"></path>
+      </svg>
+      <input id="mod-search" type="search" placeholder="Search by name, maker, or what it does" aria-label="Search mods">
+    </div>
+    <p class="meta" id="mod-search-count"></p>
+  </section>
+
+  <div id="mods" class="mod-grid">
+    <p class="meta">Loading the list.</p>
+  </div>
+
+  <p class="meta" style="margin-top:26px">
+    Made a mod? The <a href="docs/mod-api.html">mod docs</a> show how to build one, and
+    <a href="https://github.com/toastieloader/mods/issues">let us know</a> if you would like it listed here.
+  </p>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Toastie is a fan project and is not connected to Lonos Games.</div>
+    <nav>
+      <a href="docs/install.html">How to install a mod</a>
+      <a href="docs/mod-api.html">How to make one</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const list = document.getElementById('mods');
+  const search = document.getElementById('mod-search');
+  const countLine = document.getElementById('mod-search-count');
+
+  let mods = [];
+
+  const escape = (text) =>
+    String(text).replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
+
+  // The name, the maker, the description, the about page and the whole
+  // changelog are all searchable, because they all come from the mod itself.
+  const haystack = (mod) =>
+    [mod.name, mod.id, mod.author, mod.description, mod.about, mod.changelog]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+
+  const card = (mod) => `
+    <article class="mod-card">
+      <div class="mod-top">
+        <img class="mod-logo" src="${escape(mod.icon)}" alt="">
+        <div class="mod-title">
+          <h3><a href="mods/${encodeURIComponent(mod.id)}.html">${escape(mod.name)}</a></h3>
+          <p class="mod-sub">v${escape(mod.version)} &middot; by ${escape(mod.author)}</p>
+        </div>
+      </div>
+      <p class="mod-desc">${escape(mod.description)}</p>
+      <div class="mod-foot">
+        <a class="btn small" href="${escape(mod.download)}" download>Download</a>
+        <a class="mod-link" href="mods/${encodeURIComponent(mod.id)}.html">What it includes</a>
+      </div>
+    </article>`;
+
+  function draw() {
+    const needle = search.value.trim().toLowerCase();
+    const shown = needle ? mods.filter((mod) => haystack(mod).includes(needle)) : mods;
+
+    countLine.textContent = needle
+      ? `${shown.length} of ${mods.length} mods match "${search.value.trim()}"`
+      : `${mods.length} mods`;
+
+    list.innerHTML = shown.length
+      ? shown.map(card).join('')
+      : '<p class="meta">Nothing matched. Try a shorter word, the maker, or a word from a changelog.</p>';
+  }
+
+  fetch('assets/data/mods.json', { cache: 'no-cache' })
+    .then((response) => {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    })
+    .then((data) => {
+      mods = data.sort((a, b) => a.name.localeCompare(b.name));
+      if (!mods.length) {
+        search.disabled = true;
+        countLine.textContent = '0 mods';
+        list.innerHTML =
+          '<p class="meta">Nothing is published right now. When a mod is, it appears here and in Browse inside the game. A <code>.tfm</code> you already have can be added with Add a file on the Mods screen.</p>';
+        return;
+      }
+      search.addEventListener('input', draw);
+      draw();
+    })
+    .catch(() => {
+      list.innerHTML =
+        '<p class="meta">The list did not load. You can still <a href="https://github.com/toastieloader/mods/releases">get the mods from GitHub</a>.</p>';
+    });
+</script>
+
+</body>
+</html>

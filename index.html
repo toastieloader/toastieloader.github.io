@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toastie, mods for Toast Flipper</title>
+  <meta name="description" content="A mod loader for Toast Flipper. Install it with one setup program, add mods from the mods page or from Browse inside the game, and start the game from the shortcut. Your game files stay untouched.">
+  <link rel="canonical" href="https://toastieloader.github.io/">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Toastie, mods for Toast Flipper">
+  <meta property="og:description" content="Add mods to Toast Flipper without touching your game files. Free, one setup program.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toastieloader.github.io/">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Toastie",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows",
+    "description": "A mod loader for Toast Flipper. It starts the game with the mods in a folder and leaves the game files alone.",
+    "url": "https://toastieloader.github.io/",
+    "downloadUrl": "https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Toastie", "url": "https://github.com/toastieloader" }
+  }
+  </script>
+</head>
+<body class="home">
+
+<header>
+  <div class="shell">
+    <a class="brand" href="./">
+      <img src="assets/toastie-64.png" alt="">
+      <span>Toastie</span>
+    </a>
+    <nav>
+      <a href="mods.html">Mods</a>
+      <a href="docs/install.html">Install</a>
+      <a href="docs/cli.html">CLI</a>
+      <a href="docs/mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero hero-intro">
+    <div class="hero-copy">
+      <p class="kicker">Mod loader for Toast Flipper</p>
+      <h1>Mods for Toast Flipper.</h1>
+      <p class="lede">Toastie starts the game with your mods and leaves every game file alone.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe">Download Toastie</a>
+        <a class="btn secondary" href="mods.html">Browse mods</a>
+      </div>
+      <p class="facts">
+        <span>Windows</span>
+        <span>Free</span>
+        <span>One setup program</span>
+      </p>
+    </div>
+    <div class="hero-art">
+      <img src="assets/toastie-512.png" alt="Toastie">
+    </div>
+    <a class="scroll-cue" href="#the-game">
+      Scroll
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v16"></path>
+        <path d="m5 13 7 7 7-7"></path>
+      </svg>
+    </a>
+  </section>
+
+  <section id="the-game" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">Why Toastie</p>
+      <h2>The game stays the way it is</h2>
+      <p class="sub">Toastie does not patch Toast Flipper or swap its files. It starts the game with your mods already loaded, so a normal launch from Steam is still the normal game.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <h3>One file per mod</h3>
+        <p>Every mod is a single <code>.tfm</code> file in one folder, so adding, removing or sharing one is only ever a file.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v10"></path>
+            <path d="m7 9 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </div>
+        <h3>Install without leaving the game</h3>
+        <p>Open the Mods screen and press Get in Browse. The mod is saved to your folder, and Restart loads it without closing the game.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 10a8 8 0 1 1 2.6 5.9"></path>
+            <path d="M4 4v6h6"></path>
+          </svg>
+        </div>
+        <h3>Easy to undo</h3>
+        <p>Turn a mod off, or remove its file. Nothing is left in the game folder, and uninstalling Toastie removes only Toastie.</p>
+      </article>
+    </div>
+  </section>
+
+  <section data-reveal id="our-mods">
+    <div class="section-head">
+      <p class="eyebrow">The catalogue</p>
+      <h2>Our mods</h2>
+      <p class="sub">Every build we publish, one at a time. The arrows move along the list, and so does the wheel.</p>
+    </div>
+
+    <div class="rail">
+      <button class="rail-arrow" id="mods-prev" type="button" aria-label="Previous mod" aria-controls="mods-track">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 5 7 12l8 7"></path>
+        </svg>
+      </button>
+
+      <div class="rail-track" id="mods-track" tabindex="0" aria-label="Our mods">
+        <p class="rail-note">Reading the mod list.</p>
+      </div>
+
+      <button class="rail-arrow" id="mods-next" type="button" aria-label="Next mod" aria-controls="mods-track">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5l8 7-8 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <p class="meta"><a href="mods.html">See the list</a></p>
+  </section>
+
+  <section class="band" data-reveal>
+    <div class="section-head">
+      <p class="eyebrow">Getting started</p>
+      <h2>How it works</h2>
+      <p class="sub">Three steps, and the game is back to normal whenever you want.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Install it</h3>
+        <p>Run <code>ToastieSetup.exe</code>. It puts Toastie in your user folder, adds a shortcut and lists Toastie Loader in Installed apps. It finds your Steam copy of the game by itself.</p>
+      </div>
+      <div class="step">
+        <h3>Add your mods</h3>
+        <p>Press <strong>Get</strong> in the game's Browse tab, press <strong>Add a file</strong> to load a <code>.tfm</code> from your PC, or put one in the <code>mods</code> folder.</p>
+      </div>
+      <div class="step">
+        <h3>Open the Mods screen</h3>
+        <p>Right click <strong>Shop</strong> on the title screen and it becomes <strong>Mods</strong>. Left click it to open the list, and press <strong>Restart</strong> to load a mod you have just installed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal>
+    <div class="split">
+      <div class="section-head">
+        <p class="eyebrow">For makers</p>
+        <h2>Make your own</h2>
+        <p class="sub">A mod is a folder with a script in it. The CLI packs that folder into one file the game can load, and can put it straight into Toastie while you work on it.</p>
+        <p class="meta"><a href="docs/cli.html">How to use the CLI</a> and <a href="docs/mod-api.html">how to write a mod</a>.</p>
+      </div>
+      <pre><code><span class="c"># start a new mod folder</span>
+toastie create my-mod
+<span class="c"># pack it into my-mod.tfm</span>
+toastie build
+<span class="c"># pack it and start the game</span>
+toastie dev</code></pre>
+    </div>
+  </section>
+
+  <section class="cta" data-reveal>
+    <div class="cta-inner">
+      <div>
+        <h2>Ready when you are.</h2>
+        <p>One setup program, no changes to the game, and a Mods screen inside it.</p>
+      </div>
+      <a class="btn" href="https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe">Download Toastie</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="shell">
+    <div>
+      Toastie is a fan project for Toast Flipper and is not made by or
+      connected to Lonos Games.
+    </div>
+    <nav>
+      <a href="https://github.com/toastieloader/toastie">Loader</a>
+      <a href="https://github.com/toastieloader/cli">CLI</a>
+      <a href="https://github.com/toastieloader/mods">Mods</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Sections arrive as they are scrolled to, but only once the browser has
+  // proven it can observe them: without this the text is simply on the page.
+  const sections = document.querySelectorAll('[data-reveal]');
+  if (sections.length && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    for (const section of sections) observer.observe(section);
+  }
+
+  // -------------------------------------------------------------- our mods
+  // One card at a time, left to right. The list is built from the same
+  // catalogue the game reads, which is generated from the packed .tfm files,
+  // so there is no second list to keep in step.
+  const rail = document.getElementById('mods-track');
+  const railPrev = document.getElementById('mods-prev');
+  const railNext = document.getElementById('mods-next');
+
+  const esc = (text) =>
+    String(text === undefined || text === null ? '' : text).replace(/[&<>"]/g, (character) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
+
+  const fallbackIcon = 'assets/toastie-256.png';
+
+  const modCard = (mod) => `
+    <article class="card rail-card">
+      <div class="rail-top">
+        <img class="rail-logo" src="${esc(mod.icon || fallbackIcon)}" alt="">
+        <div>
+          <h3>${esc(mod.name)}</h3>
+          <p class="rail-sub">v${esc(mod.version)} &middot; by ${esc(mod.author)}</p>
+        </div>
+      </div>
+      <p>${esc(mod.description)}</p>
+      <div class="card-foot">
+        <a class="btn" href="${esc(mod.download)}" download>Download</a>
+        <a href="mods.html">Read more</a>
+      </div>
+    </article>`;
+
+  const emptyCard = `
+    <article class="card rail-card rail-empty">
+      <div class="rail-top">
+        <img class="rail-logo" src="${fallbackIcon}" alt="">
+        <div>
+          <h3>The list is empty for now</h3>
+          <p class="rail-sub">First builds land here</p>
+        </div>
+      </div>
+      <p>Nothing has been published yet. You can still load your own <code>.tfm</code>: press <strong>Add a file</strong> on the Mods screen, and Toastie checks it against the list before it saves anything.</p>
+      <div class="card-foot">
+        <a class="btn" href="mods.html">Open the mod list</a>
+        <a href="docs/install.html">How to install</a>
+      </div>
+    </article>`;
+
+  const railRoom = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+
+  function paintRail() {
+    // The track carries its own padding, so a single card is a few pixels
+    // wider than the visible box.
+    const one = rail.scrollWidth <= rail.clientWidth + 12;
+    const room = railRoom();
+    railPrev.hidden = one;
+    railNext.hidden = one;
+    railPrev.disabled = one || rail.scrollLeft <= 2;
+    railNext.disabled = one || rail.scrollLeft >= room - 2;
+  }
+
+  railPrev.addEventListener('click', () => rail.scrollBy({ left: -rail.clientWidth, behavior: 'smooth' }));
+  railNext.addEventListener('click', () => rail.scrollBy({ left: rail.clientWidth, behavior: 'smooth' }));
+
+  // The wheel moves the list sideways, so a mouse works like a trackpad and the
+  // page does not jump down while reading the cards.
+  rail.addEventListener('wheel', (event) => {
+    if (!railRoom()) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    const before = rail.scrollLeft;
+    rail.scrollLeft = before + delta;
+    if (rail.scrollLeft !== before) event.preventDefault();
+  }, { passive: false });
+
+  rail.addEventListener('scroll', paintRail, { passive: true });
+  window.addEventListener('resize', paintRail);
+
+  fetch('assets/data/mods.json', { cache: 'no-cache' })
+    .then((response) => (response.ok ? response.json() : []))
+    .then((mods) => {
+      const list = Array.isArray(mods) ? mods.slice().sort((a, b) => a.name.localeCompare(b.name)) : [];
+      rail.innerHTML = list.length ? list.map(modCard).join('') : emptyCard;
+      paintRail();
+    })
+    .catch(() => {
+      rail.innerHTML = emptyCard;
+      paintRail();
+    });
+</script>
+
+</body>
+</html>
