@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hitbox Viewer for Toast Flipper</title>
+  <meta name="description" content="Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard.">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="../">
+      <img src="../assets/toastie-64.png" alt="">
+      <span>Toastie</span>
+    </a>
+    <nav>
+      <a href="../mods.html" aria-current="page">Mods</a>
+      <a href="../docs/install.html">Install</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="../docs/mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell mod-page">
+  <p class="crumb"><a href="../mods.html">Mods</a></p>
+
+  <div class="mod-head">
+    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+    <div class="mod-head-text">
+      <h1>Hitbox Viewer <span class="pill">1.3.0</span></h1>
+      <p class="mod-meta">by Toastie</p>
+      <p class="mod-desc">Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard.</p>
+      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/hitbox-viewer%401.3.0/hitbox-viewer.tfm" download>Download</a>
+    </div>
+  </div>
+
+  <div class="mod-about">
+    <p>See the boxes the game actually collides with.</p>
+<p>Every rectangle is read from the same helpers the game uses for collision, in world space through the same camera. The viewer does not estimate boxes from the art and does not change physics in any way.</p>
+<p>It draws shelves, stoves, plates, butter, wardrobes and honey, jelly, drawers, barriers, forks, saws, the sky cutter, buttons, the goal's suction circle and the toast itself. Labels can be turned off.</p>
+<h3>Settings</h3>
+<ul><li><strong>Show collision boxes</strong> and <strong>Label hazards</strong>.</li><li><strong>Show level geometry</strong> for shelves and furniture; turn it off for hazards only.</li><li><strong>Show the toast box</strong> and <strong>Show the goal radius</strong>.</li><li><strong>Box opacity</strong> and <strong>line width</strong>.</li></ul>
+<p>A <strong>Hitbox Viewer</strong> button sits in the pause menu and opens switches for the boxes, the labels and the level geometry. <strong>H</strong> toggles the boxes at any time; rebind it on the mod's <strong>Keybinds</strong> tab. It appears only during a level and hides itself while a menu is open.</p>
+  </div>
+
+  <h2 class="section-title">What changed</h2>
+  <div class="mod-changelog">
+    <h3>1.3.0</h3>
+<ul><li>A gameplay hint for H that follows the boxes' state.</li></ul>
+<h3>1.2.0</h3>
+<ul><li>An on-screen Hitbox Viewer panel with live switches for boxes, labels and level geometry.</li><li>A toggle key, rebindable from the mod's Keybinds tab.</li></ul>
+<h3>1.1.0</h3>
+<ul><li>Settings for level geometry, the toast box, the goal radius, box opacity and line width.</li></ul>
+<h3>1.0.0</h3>
+<ul><li>First release.</li></ul>
+  </div>
+
+  <h2 class="section-title">How to install it</h2>
+  <ol class="install-steps">
+    <li>Press Download above. The file is called <code>hitbox-viewer.tfm</code>.</li>
+    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+  </ol>
+  <p class="meta">Version 1.3.0, made by Toastie. SHA-256 <code>6dd4dded3b0b610980ee8b58c71c3b55a6a0f1430ee09585b863c9c670be51af</code></p>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Fan project, not connected to Lonos Games.</div>
+    <nav><a href="../mods.html">Every mod</a><a href="https://github.com/toastieloader/mods">Mods on GitHub</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>

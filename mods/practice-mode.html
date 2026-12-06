@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Mode for Toast Flipper</title>
+  <meta name="description" content="Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on.">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="../">
+      <img src="../assets/toastie-64.png" alt="">
+      <span>Toastie</span>
+    </a>
+    <nav>
+      <a href="../mods.html" aria-current="page">Mods</a>
+      <a href="../docs/install.html">Install</a>
+      <a href="../docs/cli.html">CLI</a>
+      <a href="../docs/mod-api.html">Mod API</a>
+      <a href="https://github.com/toastieloader">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell mod-page">
+  <p class="crumb"><a href="../mods.html">Mods</a></p>
+
+  <div class="mod-head">
+    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+    <div class="mod-head-text">
+      <h1>Practice Mode <span class="pill">1.3.0</span></h1>
+      <p class="mod-meta">by Toastie</p>
+      <p class="mod-desc">Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on.</p>
+      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/practice-mode%401.3.0/practice-mode.tfm" download>Download</a>
+    </div>
+  </div>
+
+  <div class="mod-about">
+    <p>Learn a level without putting a checkpoint-assisted time on a board.</p>
+<h3>Where the controls are</h3>
+<p>A <strong>Practice Mode</strong> button sits in the pause menu and opens a popup with all the controls:</p>
+<ul><li><strong>Practice: On / Off</strong> turns the mode on or off. Turning it off restores progression and resets the level, so you start in the toaster again.</li><li><strong>Place checkpoint</strong> records where the toast is right now.</li><li><strong>Checkpoints</strong> opens the list. Click any checkpoint to jump to it.</li><li><strong>Clear checkpoints</strong> empties the list for the current attempt.</li></ul>
+<p>There are also keys, and the defaults can be changed on the mod's <strong>Keybinds</strong> tab:</p>
+<ul><li><strong>F8</strong> turns practice on or off.</li><li><strong>F9</strong> places a checkpoint.</li><li><strong>F10</strong> opens the checkpoint list; Escape closes it.</li></ul>
+<h3>Settings</h3>
+<ul><li><strong>Place checkpoints automatically</strong>, with the distance and time gap for auto placement.</li><li><strong>Pause while the checkpoint list is open.</strong></li><li><strong>Show Practice Mode in the mods menu</strong> hides the pause-menu button while F8, F9 and F10 keep working.</li><li><strong>Timer text in practice</strong> changes what the run clock says, up to 24 characters.</li></ul>
+<h3>What a checkpoint holds</h3>
+<p>A checkpoint is not just the toast position. It records the whole attempt:</p>
+<ul><li>the toast, its pose, rest state and trail;</li><li>the simulation clock the moving hazards are drawn from, so stoves, shelves, drawers and forks go back to the same phase;</li><li>pressed buttons and opened barriers, broken plates, saw room progress, the sky cutter and the boss;</li><li>the run timer, flips and camera.</li></ul>
+<p>Jumping to <strong>Start</strong> restarts the level from the toaster, which is the cleanest full reset.</p>
+<h3>Auto checkpoints</h3>
+<p>With <strong>Place checkpoints automatically</strong> on, a checkpoint is only placed when a landing actually moves the run forward:</p>
+<ul><li>the toast has travelled at least the configured distance from the last checkpoint, or</li><li>it landed on a different surface, or</li><li>it reached a new screen.</li></ul>
+<p>There is also a minimum gap between automatic placements, and no placement for a moment after a jump. Landing on the same shelf over and over does not fill the list.</p>
+<h3>Honesty rules</h3>
+<p>While practice is on:</p>
+<ul><li>no times or ghosts are uploaded to the leaderboard;</li><li>no personal best is written;</li><li>no crumbs, unlocks, cosmetics or clear achievements are paid;</li><li>the result screen says <strong>Practice run · not saved, not uploaded</strong>.</li></ul>
+<p>Turning practice off restores the progression values from the moment it was switched on, then resets the level. Progress you already had is kept.</p>
+<h3>Notes</h3>
+<ul><li>Practice Mode is for story levels. Endless and races are refused because a checkpoint changes what those modes mean.</li><li>Butter marks on the floor are cosmetic and are cleared on a jump.</li><li>A checkpoint belongs to one attempt. Restarting the level while practice is on clears the list and adds a fresh Start.</li></ul>
+  </div>
+
+  <h2 class="section-title">What changed</h2>
+  <div class="mod-changelog">
+    <h3>1.3.0</h3>
+<ul><li>The pause-menu popup now holds all four controls, including Clear checkpoints. The separate Practice dock on the left is gone.</li><li>F9 and F10 hints appear only while practice is on; F8 stays visible so practice can be started from the level.</li></ul>
+<h3>1.2.0</h3>
+<ul><li>An on-screen Practice card with Practice, Place checkpoint and Checkpoints buttons.</li><li>Practice, checkpoint and checkpoint-list keys, rebindable from the mod's Keybinds tab.</li></ul>
+<h3>1.1.0</h3>
+<ul><li>Setting to hide the Practice panel in the pause menu while leaving practice working.</li><li>Setting for the timer text shown while practice is on.</li></ul>
+<h3>1.0.0</h3>
+<ul><li>Practice panel in the pause menu with Practice on/off, Place checkpoint, Checkpoints and Clear checkpoints. No mod keybinds.</li><li>Multiple checkpoints with a clickable jump list.</li><li>Full level-state snapshot: toast, clock, stoves, drawers, forks, buttons, barriers, plates, saws, sky cutter and boss.</li><li>Auto checkpoints that only fire when a landing makes real progress.</li><li>The run timer is replaced with <strong>Practice Mode</strong> while practice is on.</li><li>Uploads, personal bests, crumbs, unlocks and clear achievements are blocked while practice is on.</li><li>Leaving practice restores progression and resets the level to the toaster.</li></ul>
+  </div>
+
+  <h2 class="section-title">How to install it</h2>
+  <ol class="install-steps">
+    <li>Press Download above. The file is called <code>practice-mode.tfm</code>.</li>
+    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+  </ol>
+  <p class="meta">Version 1.3.0, made by Toastie. SHA-256 <code>a755134e648aa5f2ee0419208775d3b0be0eacd85ca27e87b4c281149e693c2f</code></p>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>Fan project, not connected to Lonos Games.</div>
+    <nav><a href="../mods.html">Every mod</a><a href="https://github.com/toastieloader/mods">Mods on GitHub</a></nav>
+  </div>
+</footer>
+
+</body>
+</html>
