@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:image" content="assets/og.png">
   <meta property="og:url" content="https://toastieloader.github.io/mods.html">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="assets/authoring.js" defer></script>
 </head>
 <body>
@@ -65,6 +65,16 @@
         </div>
       </div>
     </div>
+    <div class="filter-popup" id="mod-tag-popup" hidden>
+      <div class="filter-card" role="dialog" aria-modal="true" aria-labelledby="mod-tag-title">
+        <div class="filter-head">
+          <h2 id="mod-tag-title">Tags</h2>
+          <button class="filter-close" id="mod-tag-close" type="button" aria-label="Close tags">&times;</button>
+        </div>
+        <p class="filter-hint">Pick a tag to show only the mods that have it.</p>
+        <div class="tag-list" id="mod-tag-list"></div>
+      </div>
+    </div>
   </section>
 
   <div id="mods" class="mod-grid">
@@ -93,6 +103,9 @@
   const filterClear = document.getElementById('mod-filter-clear');
   const filterDone = document.getElementById('mod-filter-done');
   const filterClose = document.getElementById('mod-filter-close');
+  const tagPopup = document.getElementById('mod-tag-popup');
+  const tagList = document.getElementById('mod-tag-list');
+  const tagClose = document.getElementById('mod-tag-close');
 
   let mods = [];
   const selectedTags = new Set();
@@ -115,8 +128,10 @@
   const tagPill = (tags) => {
     if (!tags.length) return '';
     const first = escape(tags[0]);
-    const rest = tags.length > 1 ? ` <span>+${tags.length - 1}</span>` : '';
-    return `<button class="tag-pill" type="button" data-tag="${first}" title="${escape(tags.join(', '))}">${first}${rest}</button>`;
+    const rest = tags.length > 1
+      ? ` <button class="tag-more" type="button" data-more-tag="${escape(tags.join(','))}" aria-label="Show all ${tags.length} tags">(+${tags.length - 1})</button>`
+      : '';
+    return `<span class="tag-pill" title="${escape(tags.join(', '))}">${first}${rest}</span>`;
   };
 
   const card = (mod) => `
@@ -128,7 +143,7 @@
           <p class="mod-sub">v${escape(mod.version)} &middot; by ${escape(mod.author)}</p>
         </div>
       </div>
-      <p class="mod-desc">${escape(mod.description)}</p>
+      <p class="mod-desc" title="${escape(mod.description)}">${escape(mod.description)}</p>
       ${tagPill(tagsOf(mod))}
       <div class="mod-foot">
         <a class="btn small" href="${escape(mod.download)}" download>Download</a>
@@ -195,9 +210,34 @@
     filtersBtn.setAttribute('aria-expanded', 'false');
   }
 
+  // The tag on a card is a label. The count beside it opens the mod's full tag
+  // list, and picking a tag there filters the page.
   list.addEventListener('click', (event) => {
-    const pill = event.target.closest('[data-tag]');
-    if (pill) pickTag(pill.dataset.tag);
+    const more = event.target.closest('[data-more-tag]');
+    if (more) openTagPopup(more.dataset.moreTag.split(','));
+  });
+
+  function openTagPopup(tags) {
+    tagList.innerHTML = tags
+      .map((tag) => `<button class="tag-list-item" type="button" data-list-tag="${escape(tag)}">${escape(tag)}</button>`)
+      .join('');
+    tagPopup.hidden = false;
+  }
+
+  function closeTagPopup() {
+    tagPopup.hidden = true;
+  }
+
+  tagList.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-list-tag]');
+    if (!item) return;
+    closeTagPopup();
+    pickTag(item.dataset.listTag);
+  });
+
+  tagClose.addEventListener('click', closeTagPopup);
+  tagPopup.addEventListener('click', (event) => {
+    if (event.target === tagPopup) closeTagPopup();
   });
 
   filterTags.addEventListener('click', (event) => {
@@ -216,7 +256,9 @@
     if (event.target === filterPopup) closeFilters();
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !filterPopup.hidden) closeFilters();
+    if (event.key !== 'Escape') return;
+    if (!tagPopup.hidden) closeTagPopup();
+    else if (!filterPopup.hidden) closeFilters();
   });
 
   fetch('assets/data/mods.json', { cache: 'no-cache' })

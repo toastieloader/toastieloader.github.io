@@ -1338,6 +1338,9 @@ footer nav {
   line-height: 1.45;
   color: var(--brown-soft);
   flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mod-card .mod-foot {
@@ -1580,6 +1583,50 @@ footer nav {
 
 .mod-card .tag-pill {
   align-self: flex-start;
+  cursor: default;
+}
+
+.tag-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tag-more:hover {
+  color: var(--brown);
+}
+
+.tag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tag-list-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--brown);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tag-list-item:hover {
+  background: var(--cream-2);
 }
 
 .mod-page .tag-row {
