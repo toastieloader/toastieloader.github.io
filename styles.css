@@ -1430,6 +1430,114 @@ footer nav {
   color: var(--brown-soft);
 }
 
+/* A mod page in a wide window is a card beside the writing, not a single long
+   column: the card stays in view while the page scrolls under it. */
+
+.mod-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.mod-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.mod-side .mod-logo.big {
+  width: 96px;
+  height: 96px;
+  padding: 7px;
+  border-radius: 20px;
+}
+
+.mod-side h1 {
+  margin: 0 0 4px;
+  font-size: 29px;
+  line-height: 1.15;
+}
+
+.mod-side .mod-meta {
+  margin: 0 0 8px;
+}
+
+.mod-side .mod-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mod-page .mod-side .tag-row {
+  margin: 0;
+}
+
+.mod-download {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.mod-file {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--brown-soft);
+  overflow-wrap: anywhere;
+}
+
+.mod-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.mod-section {
+  padding: 22px 24px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.mod-section > h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.mod-section .mod-about,
+.mod-section .mod-changelog,
+.mod-section .install-steps {
+  max-width: 70ch;
+}
+
+.mod-section .mod-about > :first-child,
+.mod-section .mod-changelog > :first-child {
+  margin-top: 0;
+}
+
+.mod-hash {
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 880px) {
+  .mod-layout {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .mod-side {
+    position: sticky;
+    top: 92px;
+  }
+}
+
 
 .mod-logo {
   width: 88px;

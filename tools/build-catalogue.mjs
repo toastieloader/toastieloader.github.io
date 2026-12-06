@@ -215,7 +215,7 @@ const page = (mod) => `<!doctype html>
   <meta name="description" content="${escapeHtml(mod.description)}">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=7">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
 <body>
 
@@ -238,33 +238,46 @@ const page = (mod) => `<!doctype html>
 <main class="shell mod-page">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
-  <div class="mod-head">
-    <img class="mod-logo big" src="../${mod.iconPath}" alt="">
-    <div class="mod-head-text">
-      <h1>${escapeHtml(mod.name)} <span class="pill">${escapeHtml(mod.version)}</span></h1>
-      <p class="mod-meta">by ${escapeHtml(mod.author)}</p>
-      <p class="mod-desc">${escapeHtml(mod.description)}</p>
+  <div class="mod-layout">
+    <aside class="mod-side">
+      <img class="mod-logo big" src="../${mod.iconPath}" alt="">
+      <div>
+        <h1>${escapeHtml(mod.name)} <span class="pill">${escapeHtml(mod.version)}</span></h1>
+        <p class="mod-meta">by ${escapeHtml(mod.author)}</p>
+        <p class="mod-desc">${escapeHtml(mod.description)}</p>
+      </div>
       ${tagLinks(mod.tags)}
-      <a class="btn" href="${mod.download}" download>Download</a>
+      <a class="btn mod-download" href="${mod.download}" download>Download</a>
+      <p class="mod-file">${escapeHtml(mod.id)}.tfm</p>
+    </aside>
+
+    <div class="mod-main">
+      <section class="mod-section">
+        <h2>About</h2>
+        <div class="mod-about">
+          ${markdown(mod.about, { dropTitle: mod.name })}
+        </div>
+      </section>
+
+      <section class="mod-section">
+        <h2>What changed</h2>
+        <div class="mod-changelog">
+          ${markdown(mod.changelog, { dropTitle: 'Changelog' }) || '<p class="meta">No changelog yet.</p>'}
+        </div>
+      </section>
+
+      <section class="mod-section">
+        <h2>How to install it</h2>
+        <ol class="install-steps">
+          <li>Press Download. The file is called <code>${escapeHtml(mod.id)}.tfm</code>.</li>
+          <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+          <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+        </ol>
+      </section>
+
+      <p class="meta mod-hash">Version ${escapeHtml(mod.version)}, made by ${escapeHtml(mod.author)}. SHA-256 <code>${mod.sha256}</code></p>
     </div>
   </div>
-
-  <div class="mod-about">
-    ${markdown(mod.about, { dropTitle: mod.name })}
-  </div>
-
-  <h2 class="section-title">What changed</h2>
-  <div class="mod-changelog">
-    ${markdown(mod.changelog, { dropTitle: 'Changelog' }) || '<p class="meta">No changelog yet.</p>'}
-  </div>
-
-  <h2 class="section-title">How to install it</h2>
-  <ol class="install-steps">
-    <li>Press Download above. The file is called <code>${escapeHtml(mod.id)}.tfm</code>.</li>
-    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
-    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
-  </ol>
-  <p class="meta">Version ${escapeHtml(mod.version)}, made by ${escapeHtml(mod.author)}. SHA-256 <code>${mod.sha256}</code></p>
 </main>
 
 <footer>

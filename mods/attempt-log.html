@@ -7,7 +7,7 @@
   <meta name="description" content="Keep per-level attempts and the best 20 replays, then race any number of them together, all on this PC.">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
 <body>
 
@@ -30,19 +30,24 @@
 <main class="shell mod-page">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
-  <div class="mod-head">
-    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
-    <div class="mod-head-text">
-      <h1>Attempt Log <span class="pill">1.4.0</span></h1>
-      <p class="mod-meta">by Toastie</p>
-      <p class="mod-desc">Keep per-level attempts and the best 20 replays, then race any number of them together, all on this PC.</p>
+  <div class="mod-layout">
+    <aside class="mod-side">
+      <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+      <div>
+        <h1>Attempt Log <span class="pill">1.4.0</span></h1>
+        <p class="mod-meta">by Toastie</p>
+        <p class="mod-desc">Keep per-level attempts and the best 20 replays, then race any number of them together, all on this PC.</p>
+      </div>
       <div class="tag-row"><a class="tag-pill" href="../mods.html?tag=replay">replay</a><a class="tag-pill" href="../mods.html?tag=analysis">analysis</a></div>
-      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/attempt-log%401.4.0/attempt-log.tfm" download>Download</a>
-    </div>
-  </div>
+      <a class="btn mod-download" href="https://github.com/toastieloader/mods/releases/download/attempt-log%401.4.0/attempt-log.tfm" download>Download</a>
+      <p class="mod-file">attempt-log.tfm</p>
+    </aside>
 
-  <div class="mod-about">
-    <p>A record of how a level has been treating you, with replays you can race.</p>
+    <div class="mod-main">
+      <section class="mod-section">
+        <h2>About</h2>
+        <div class="mod-about">
+          <p>A record of how a level has been treating you, with replays you can race.</p>
 <p>An <strong>Attempt Log</strong> button sits in the pause menu and opens the whole log: attempts, clears, best time, target time, the most common cause of death and the saved replay count for the level you are playing. Nothing sits over the level or beside the pause menu.</p>
 <p>The numbers are counted across attempts and kept between launches, per level. <strong>Reset counters</strong> clears the current level's counters. Saved replays stay.</p>
 <h3>Replays</h3>
@@ -56,11 +61,13 @@
 <ul><li><strong>L</strong> opens or closes the replay list during a run.</li><li><strong>K</strong> turns replay racing on or off.</li></ul>
 <h3>Settings</h3>
 <ul><li><strong>Show the attempt counters</strong> in the popup.</li><li><strong>Race picked replays</strong> and <strong>Number the replay ghosts</strong>.</li><li><strong>Replays kept per level</strong> from 5 to 20.</li><li><strong>Pick a new best automatically</strong> so the next attempt races the run you just set.</li><li><strong>Show Attempt Log in the mods menu</strong> hides the pause-menu button while L and K keep working.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">What changed</h2>
-  <div class="mod-changelog">
-    <h3>1.4.0</h3>
+      <section class="mod-section">
+        <h2>What changed</h2>
+        <div class="mod-changelog">
+          <h3>1.4.0</h3>
 <ul><li>The whole log now lives in the pause-menu popup: attempts, clears, best, target, deaths, saved replays, Replays and Reset counters. The duplicate card at the top left of the pause menu is gone.</li><li>Gameplay hints show L for the replay list, and K for racing only when runs are picked.</li></ul>
 <h3>1.3.0</h3>
 <ul><li>An on-screen Attempt Log card with the attempt count, a Replays button and a race switch.</li><li>Keys to open the replay list and toggle racing, rebindable from the mod's Keybinds tab.</li></ul>
@@ -70,15 +77,21 @@
 <ul><li>Saves the best 20 attempts per story level as replays, clears first and fastest first.</li><li>Replays open from the pause menu with a checkbox per run, Select all, Clear picks and Delete replays.</li><li>Every picked replay races together on the run clock, drawn with the game's ghost art.</li><li>Replays and picks stay on this PC and are never uploaded.</li></ul>
 <h3>1.0.0</h3>
 <ul><li>First release.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">How to install it</h2>
-  <ol class="install-steps">
-    <li>Press Download above. The file is called <code>attempt-log.tfm</code>.</li>
-    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
-    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
-  </ol>
-  <p class="meta">Version 1.4.0, made by Toastie. SHA-256 <code>b9164fe84e25533dcca4634fefc139ad3b5af56ddf4a0d5c38bdeeac34797a4a</code></p>
+      <section class="mod-section">
+        <h2>How to install it</h2>
+        <ol class="install-steps">
+          <li>Press Download. The file is called <code>attempt-log.tfm</code>.</li>
+          <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+          <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+        </ol>
+      </section>
+
+      <p class="meta mod-hash">Version 1.4.0, made by Toastie. SHA-256 <code>b9164fe84e25533dcca4634fefc139ad3b5af56ddf4a0d5c38bdeeac34797a4a</code></p>
+    </div>
+  </div>
 </main>
 
 <footer>

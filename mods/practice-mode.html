@@ -7,7 +7,7 @@
   <meta name="description" content="Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on.">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
 <body>
 
@@ -30,19 +30,24 @@
 <main class="shell mod-page">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
-  <div class="mod-head">
-    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
-    <div class="mod-head-text">
-      <h1>Practice Mode <span class="pill">1.3.0</span></h1>
-      <p class="mod-meta">by Toastie</p>
-      <p class="mod-desc">Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on.</p>
+  <div class="mod-layout">
+    <aside class="mod-side">
+      <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+      <div>
+        <h1>Practice Mode <span class="pill">1.3.0</span></h1>
+        <p class="mod-meta">by Toastie</p>
+        <p class="mod-desc">Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on.</p>
+      </div>
       <div class="tag-row"><a class="tag-pill" href="../mods.html?tag=gameplay">gameplay</a><a class="tag-pill" href="../mods.html?tag=practice">practice</a></div>
-      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/practice-mode%401.3.0/practice-mode.tfm" download>Download</a>
-    </div>
-  </div>
+      <a class="btn mod-download" href="https://github.com/toastieloader/mods/releases/download/practice-mode%401.3.0/practice-mode.tfm" download>Download</a>
+      <p class="mod-file">practice-mode.tfm</p>
+    </aside>
 
-  <div class="mod-about">
-    <p>Learn a level without putting a checkpoint-assisted time on a board.</p>
+    <div class="mod-main">
+      <section class="mod-section">
+        <h2>About</h2>
+        <div class="mod-about">
+          <p>Learn a level without putting a checkpoint-assisted time on a board.</p>
 <h3>Where the controls are</h3>
 <p>A <strong>Practice Mode</strong> button sits in the pause menu and opens a popup with all the controls:</p>
 <ul><li><strong>Practice: On / Off</strong> turns the mode on or off. Turning it off restores progression and resets the level, so you start in the toaster again.</li><li><strong>Place checkpoint</strong> records where the toast is right now.</li><li><strong>Checkpoints</strong> opens the list. Click any checkpoint to jump to it.</li><li><strong>Clear checkpoints</strong> empties the list for the current attempt.</li></ul>
@@ -64,11 +69,13 @@
 <p>Turning practice off restores the progression values from the moment it was switched on, then resets the level. Progress you already had is kept.</p>
 <h3>Notes</h3>
 <ul><li>Practice Mode is for story levels. Endless and races are refused because a checkpoint changes what those modes mean.</li><li>Butter marks on the floor are cosmetic and are cleared on a jump.</li><li>A checkpoint belongs to one attempt. Restarting the level while practice is on clears the list and adds a fresh Start.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">What changed</h2>
-  <div class="mod-changelog">
-    <h3>1.3.0</h3>
+      <section class="mod-section">
+        <h2>What changed</h2>
+        <div class="mod-changelog">
+          <h3>1.3.0</h3>
 <ul><li>The pause-menu popup now holds all four controls, including Clear checkpoints. The separate Practice dock on the left is gone.</li><li>F9 and F10 hints appear only while practice is on; F8 stays visible so practice can be started from the level.</li></ul>
 <h3>1.2.0</h3>
 <ul><li>An on-screen Practice card with Practice, Place checkpoint and Checkpoints buttons.</li><li>Practice, checkpoint and checkpoint-list keys, rebindable from the mod's Keybinds tab.</li></ul>
@@ -76,15 +83,21 @@
 <ul><li>Setting to hide the Practice panel in the pause menu while leaving practice working.</li><li>Setting for the timer text shown while practice is on.</li></ul>
 <h3>1.0.0</h3>
 <ul><li>Practice panel in the pause menu with Practice on/off, Place checkpoint, Checkpoints and Clear checkpoints. No mod keybinds.</li><li>Multiple checkpoints with a clickable jump list.</li><li>Full level-state snapshot: toast, clock, stoves, drawers, forks, buttons, barriers, plates, saws, sky cutter and boss.</li><li>Auto checkpoints that only fire when a landing makes real progress.</li><li>The run timer is replaced with <strong>Practice Mode</strong> while practice is on.</li><li>Uploads, personal bests, crumbs, unlocks and clear achievements are blocked while practice is on.</li><li>Leaving practice restores progression and resets the level to the toaster.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">How to install it</h2>
-  <ol class="install-steps">
-    <li>Press Download above. The file is called <code>practice-mode.tfm</code>.</li>
-    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
-    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
-  </ol>
-  <p class="meta">Version 1.3.0, made by Toastie. SHA-256 <code>95c282abda0bd1f11cd4b09d9e91541abd350f5d1b8c6ca15dfa13a2ab9063ce</code></p>
+      <section class="mod-section">
+        <h2>How to install it</h2>
+        <ol class="install-steps">
+          <li>Press Download. The file is called <code>practice-mode.tfm</code>.</li>
+          <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+          <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+        </ol>
+      </section>
+
+      <p class="meta mod-hash">Version 1.3.0, made by Toastie. SHA-256 <code>95c282abda0bd1f11cd4b09d9e91541abd350f5d1b8c6ca15dfa13a2ab9063ce</code></p>
+    </div>
+  </div>
 </main>
 
 <footer>

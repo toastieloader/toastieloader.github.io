@@ -7,7 +7,7 @@
   <meta name="description" content="Freeze the simulation while you play and advance it one 240 Hz frame at a time, from the on-screen panel or a key of your choice.">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
 <body>
 
@@ -30,19 +30,24 @@
 <main class="shell mod-page">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
-  <div class="mod-head">
-    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
-    <div class="mod-head-text">
-      <h1>Frame Stepper <span class="pill">1.5.0</span></h1>
-      <p class="mod-meta">by Toastie</p>
-      <p class="mod-desc">Freeze the simulation while you play and advance it one 240 Hz frame at a time, from the on-screen panel or a key of your choice.</p>
+  <div class="mod-layout">
+    <aside class="mod-side">
+      <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+      <div>
+        <h1>Frame Stepper <span class="pill">1.5.0</span></h1>
+        <p class="mod-meta">by Toastie</p>
+        <p class="mod-desc">Freeze the simulation while you play and advance it one 240 Hz frame at a time, from the on-screen panel or a key of your choice.</p>
+      </div>
       <div class="tag-row"><a class="tag-pill" href="../mods.html?tag=gameplay">gameplay</a><a class="tag-pill" href="../mods.html?tag=practice">practice</a><a class="tag-pill" href="../mods.html?tag=analysis">analysis</a></div>
-      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/frame-stepper%401.5.0/frame-stepper.tfm" download>Download</a>
-    </div>
-  </div>
+      <a class="btn mod-download" href="https://github.com/toastieloader/mods/releases/download/frame-stepper%401.5.0/frame-stepper.tfm" download>Download</a>
+      <p class="mod-file">frame-stepper.tfm</p>
+    </aside>
 
-  <div class="mod-about">
-    <p>Stop time and look at one frame.</p>
+    <div class="mod-main">
+      <section class="mod-section">
+        <h2>About</h2>
+        <div class="mod-about">
+          <p>Stop time and look at one frame.</p>
 <p>A <strong>Frame Stepper</strong> button sits in the pause menu. Open it and use:</p>
 <ul><li><strong>Freeze</strong> holds the simulation and the run clock still.</li><li><strong>Step 1</strong> advances the small step, one 240 Hz frame by default.</li><li><strong>Step 10</strong> advances the big step, ten by default.</li></ul>
 <p>Because the clock and the simulation are held together, hazards, movers and the toast all move by the same single step. Resume or load another level and the game carries on normally.</p>
@@ -54,11 +59,13 @@
 <p>Freezing or stepping marks the current attempt as unranked. It is not sent to the leaderboard, does not write a personal best, and is not saved to the cloud. Loading a level, or restarting it, starts a fresh attempt that can be ranked again.</p>
 <h3>Settings</h3>
 <ul><li><strong>Small step</strong> and <strong>big step</strong> sizes, from 1 to 10 and 2 to 60 frames.</li><li><strong>Show the Frame Stepper panel</strong> hides the pause-menu button while the mod and its keys stay on.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">What changed</h2>
-  <div class="mod-changelog">
-    <h3>1.5.0</h3>
+      <section class="mod-section">
+        <h2>What changed</h2>
+        <div class="mod-changelog">
+          <h3>1.5.0</h3>
 <ul><li>Freezing or stepping now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.</li><li>Loading a level starts a fresh, ranked attempt.</li></ul>
 <h3>1.4.0</h3>
 <ul><li>Gameplay hints: F shows Freeze, then F Resume plus the step keys while frozen.</li></ul>
@@ -68,15 +75,21 @@
 <ul><li>Settings for the small and big step sizes.</li><li>Setting to hide the Frame Stepper panel while keeping the mod enabled.</li></ul>
 <h3>1.0.0</h3>
 <ul><li>First release.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">How to install it</h2>
-  <ol class="install-steps">
-    <li>Press Download above. The file is called <code>frame-stepper.tfm</code>.</li>
-    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
-    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
-  </ol>
-  <p class="meta">Version 1.5.0, made by Toastie. SHA-256 <code>46cc44379dd64ebc968316bef8c2de36da8204f97cdd4242646611c4fbe765c2</code></p>
+      <section class="mod-section">
+        <h2>How to install it</h2>
+        <ol class="install-steps">
+          <li>Press Download. The file is called <code>frame-stepper.tfm</code>.</li>
+          <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+          <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+        </ol>
+      </section>
+
+      <p class="meta mod-hash">Version 1.5.0, made by Toastie. SHA-256 <code>46cc44379dd64ebc968316bef8c2de36da8204f97cdd4242646611c4fbe765c2</code></p>
+    </div>
+  </div>
 </main>
 
 <footer>

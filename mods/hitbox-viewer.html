@@ -7,7 +7,7 @@
   <meta name="description" content="Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard.">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
 <body>
 
@@ -30,19 +30,24 @@
 <main class="shell mod-page">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
-  <div class="mod-head">
-    <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
-    <div class="mod-head-text">
-      <h1>Hitbox Viewer <span class="pill">1.4.0</span></h1>
-      <p class="mod-meta">by Toastie</p>
-      <p class="mod-desc">Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard.</p>
+  <div class="mod-layout">
+    <aside class="mod-side">
+      <img class="mod-logo big" src="../assets/toastie-256.png" alt="">
+      <div>
+        <h1>Hitbox Viewer <span class="pill">1.4.0</span></h1>
+        <p class="mod-meta">by Toastie</p>
+        <p class="mod-desc">Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard.</p>
+      </div>
       <div class="tag-row"><a class="tag-pill" href="../mods.html?tag=overlay">overlay</a><a class="tag-pill" href="../mods.html?tag=analysis">analysis</a></div>
-      <a class="btn" href="https://github.com/toastieloader/mods/releases/download/hitbox-viewer%401.4.0/hitbox-viewer.tfm" download>Download</a>
-    </div>
-  </div>
+      <a class="btn mod-download" href="https://github.com/toastieloader/mods/releases/download/hitbox-viewer%401.4.0/hitbox-viewer.tfm" download>Download</a>
+      <p class="mod-file">hitbox-viewer.tfm</p>
+    </aside>
 
-  <div class="mod-about">
-    <p>See the boxes the game actually collides with.</p>
+    <div class="mod-main">
+      <section class="mod-section">
+        <h2>About</h2>
+        <div class="mod-about">
+          <p>See the boxes the game actually collides with.</p>
 <p>Every rectangle is read from the same helpers the game uses for collision, in world space through the same camera. The viewer does not estimate boxes from the art and does not change physics in any way.</p>
 <p>It draws shelves, stoves, plates, butter, wardrobes and honey, jelly, drawers, barriers, forks, saws, the sky cutter, buttons, the goal's suction circle and the toast itself. Labels can be turned off.</p>
 <h3>Ranked runs</h3>
@@ -50,11 +55,13 @@
 <h3>Settings</h3>
 <ul><li><strong>Show collision boxes</strong> and <strong>Label hazards</strong>.</li><li><strong>Show level geometry</strong> for shelves and furniture; turn it off for hazards only.</li><li><strong>Show the toast box</strong> and <strong>Show the goal radius</strong>.</li><li><strong>Box opacity</strong> and <strong>line width</strong>.</li></ul>
 <p>A <strong>Hitbox Viewer</strong> button sits in the pause menu and opens switches for the boxes, the labels and the level geometry. <strong>H</strong> toggles the boxes at any time; rebind it on the mod's <strong>Keybinds</strong> tab. It appears only during a level and hides itself while a menu is open.</p>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">What changed</h2>
-  <div class="mod-changelog">
-    <h3>1.4.0</h3>
+      <section class="mod-section">
+        <h2>What changed</h2>
+        <div class="mod-changelog">
+          <h3>1.4.0</h3>
 <ul><li>Showing the boxes now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.</li><li>Loading a level with the boxes on, or turning them on during a run, marks that attempt.</li></ul>
 <h3>1.3.0</h3>
 <ul><li>A gameplay hint for H that follows the boxes' state.</li></ul>
@@ -64,15 +71,21 @@
 <ul><li>Settings for level geometry, the toast box, the goal radius, box opacity and line width.</li></ul>
 <h3>1.0.0</h3>
 <ul><li>First release.</li></ul>
-  </div>
+        </div>
+      </section>
 
-  <h2 class="section-title">How to install it</h2>
-  <ol class="install-steps">
-    <li>Press Download above. The file is called <code>hitbox-viewer.tfm</code>.</li>
-    <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
-    <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
-  </ol>
-  <p class="meta">Version 1.4.0, made by Toastie. SHA-256 <code>df4812796a39853f7dc7cae9e52e5e00ef71f9db2cf8ea326a3cb864fefcb0d2</code></p>
+      <section class="mod-section">
+        <h2>How to install it</h2>
+        <ol class="install-steps">
+          <li>Press Download. The file is called <code>hitbox-viewer.tfm</code>.</li>
+          <li>Put it in the <code>mods</code> folder inside your Toastie folder, or press Get on the mods screen in the game.</li>
+          <li>Start the game from the Toastie shortcut. Right click <strong>Shop</strong> on the title screen.</li>
+        </ol>
+      </section>
+
+      <p class="meta mod-hash">Version 1.4.0, made by Toastie. SHA-256 <code>df4812796a39853f7dc7cae9e52e5e00ef71f9db2cf8ea326a3cb864fefcb0d2</code></p>
+    </div>
+  </div>
 </main>
 
 <footer>
