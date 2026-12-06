@@ -37,14 +37,34 @@
       the <code>mods</code> folder, and Restart on the Mods screen loads it.
     </p>
 
-    <div class="search">
-      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7"></circle>
-        <path d="M16.5 16.5 21 21"></path>
-      </svg>
-      <input id="mod-search" type="search" placeholder="Search by name, maker, or what it does" aria-label="Search mods">
+    <div class="mod-tools">
+      <div class="search">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M16.5 16.5 21 21"></path>
+        </svg>
+        <input id="mod-search" type="search" placeholder="Search by name, maker, or what it does" aria-label="Search mods">
+      </div>
+      <button class="btn small secondary filter-open" id="mod-filters" type="button" aria-expanded="false" aria-controls="mod-filter-popup">
+        Filters <span class="filter-count" id="mod-filter-count"></span>
+      </button>
     </div>
     <p class="meta" id="mod-search-count"></p>
+
+    <div class="filter-popup" id="mod-filter-popup" hidden>
+      <div class="filter-card" role="dialog" aria-modal="true" aria-labelledby="mod-filter-title">
+        <div class="filter-head">
+          <h2 id="mod-filter-title">Filters</h2>
+          <button class="filter-close" id="mod-filter-close" type="button" aria-label="Close filters">&times;</button>
+        </div>
+        <p class="filter-hint">Pick one or more tags. A mod is shown when it has any of them.</p>
+        <div class="tag-row" id="mod-filter-tags"></div>
+        <div class="filter-foot">
+          <button class="btn small secondary" id="mod-filter-clear" type="button">Clear</button>
+          <button class="btn small" id="mod-filter-done" type="button">Done</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div id="mods" class="mod-grid">
@@ -66,19 +86,38 @@
   const list = document.getElementById('mods');
   const search = document.getElementById('mod-search');
   const countLine = document.getElementById('mod-search-count');
+  const filtersBtn = document.getElementById('mod-filters');
+  const filterCount = document.getElementById('mod-filter-count');
+  const filterPopup = document.getElementById('mod-filter-popup');
+  const filterTags = document.getElementById('mod-filter-tags');
+  const filterClear = document.getElementById('mod-filter-clear');
+  const filterDone = document.getElementById('mod-filter-done');
+  const filterClose = document.getElementById('mod-filter-close');
 
   let mods = [];
+  const selectedTags = new Set();
 
   const escape = (text) =>
     String(text).replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
 
-  // The name, the maker, the description, the about page and the whole
-  // changelog are all searchable, because they all come from the mod itself.
+  const tagsOf = (mod) => (Array.isArray(mod.tags) ? mod.tags : []);
+
+  // The name, the maker, the description, the tags, the about page and the
+  // whole changelog are searchable, because they all come from the mod itself.
   const haystack = (mod) =>
-    [mod.name, mod.id, mod.author, mod.description, mod.about, mod.changelog]
+    [mod.name, mod.id, mod.author, mod.description, tagsOf(mod).join(' '), mod.about, mod.changelog]
       .filter(Boolean)
       .join(' ')
       .toLowerCase();
+
+  // A card carries one tag and, when it has more, how many are left. The tag
+  // that is shown is the first one, so the same mod always reads the same way.
+  const tagPill = (tags) => {
+    if (!tags.length) return '';
+    const first = escape(tags[0]);
+    const rest = tags.length > 1 ? ` <span>+${tags.length - 1}</span>` : '';
+    return `<button class="tag-pill" type="button" data-tag="${first}" title="${escape(tags.join(', '))}">${first}${rest}</button>`;
+  };
 
   const card = (mod) => `
     <article class="mod-card">
@@ -90,24 +129,95 @@
         </div>
       </div>
       <p class="mod-desc">${escape(mod.description)}</p>
+      ${tagPill(tagsOf(mod))}
       <div class="mod-foot">
         <a class="btn small" href="${escape(mod.download)}" download>Download</a>
         <a class="mod-link" href="mods/${encodeURIComponent(mod.id)}.html">What it includes</a>
       </div>
     </article>`;
 
+  function drawFilterTags() {
+    const all = [...new Set(mods.flatMap(tagsOf))];
+    filterTags.innerHTML = all
+      .map((tag) => {
+        const active = selectedTags.has(tag);
+        return `<button class="tag-pill${active ? ' is-on' : ''}" type="button" data-filter-tag="${escape(tag)}" aria-pressed="${active}">${escape(tag)}</button>`;
+      })
+      .join('');
+    filterCount.textContent = selectedTags.size ? `(${selectedTags.size})` : '';
+    filtersBtn.setAttribute('aria-expanded', String(!filterPopup.hidden));
+  }
+
   function draw() {
     const needle = search.value.trim().toLowerCase();
-    const shown = needle ? mods.filter((mod) => haystack(mod).includes(needle)) : mods;
+    const shown = mods.filter((mod) => {
+      if (needle && !haystack(mod).includes(needle)) return false;
+      if (selectedTags.size && !tagsOf(mod).some((tag) => selectedTags.has(tag))) return false;
+      return true;
+    });
 
-    countLine.textContent = needle
-      ? `${shown.length} of ${mods.length} mods match "${search.value.trim()}"`
+    const parts = [];
+    if (needle) parts.push(`match "${search.value.trim()}"`);
+    if (selectedTags.size) parts.push(`tagged ${[...selectedTags].join(' or ')}`);
+    countLine.textContent = parts.length
+      ? `${shown.length} of ${mods.length} mods ${parts.join(' and ')}`
       : `${mods.length} mods`;
 
     list.innerHTML = shown.length
       ? shown.map(card).join('')
-      : '<p class="meta">Nothing matched. Try a shorter word, the maker, or a word from a changelog.</p>';
+      : '<p class="meta">Nothing matched. Try a shorter word, another tag, the maker, or a word from a changelog.</p>';
+
+    drawFilterTags();
   }
+
+  // A pill filters by exactly its tag. The button in the toolbar keeps that
+  // list visible, so clearing it does not mean finding the pill again.
+  function pickTag(tag) {
+    selectedTags.clear();
+    selectedTags.add(tag);
+    draw();
+  }
+
+  function toggleTag(tag) {
+    if (selectedTags.has(tag)) selectedTags.delete(tag);
+    else selectedTags.add(tag);
+    draw();
+  }
+
+  function openFilters() {
+    filterPopup.hidden = false;
+    drawFilterTags();
+    filtersBtn.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeFilters() {
+    filterPopup.hidden = true;
+    filtersBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  list.addEventListener('click', (event) => {
+    const pill = event.target.closest('[data-tag]');
+    if (pill) pickTag(pill.dataset.tag);
+  });
+
+  filterTags.addEventListener('click', (event) => {
+    const pill = event.target.closest('[data-filter-tag]');
+    if (pill) toggleTag(pill.dataset.filterTag);
+  });
+
+  filtersBtn.addEventListener('click', () => (filterPopup.hidden ? openFilters() : closeFilters()));
+  filterDone.addEventListener('click', closeFilters);
+  filterClose.addEventListener('click', closeFilters);
+  filterClear.addEventListener('click', () => {
+    selectedTags.clear();
+    draw();
+  });
+  filterPopup.addEventListener('click', (event) => {
+    if (event.target === filterPopup) closeFilters();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !filterPopup.hidden) closeFilters();
+  });
 
   fetch('assets/data/mods.json', { cache: 'no-cache' })
     .then((response) => {
@@ -118,11 +228,14 @@
       mods = data.sort((a, b) => a.name.localeCompare(b.name));
       if (!mods.length) {
         search.disabled = true;
+        filtersBtn.disabled = true;
         countLine.textContent = '0 mods';
         list.innerHTML =
           '<p class="meta">Nothing is published right now. When a mod is, it appears here and in Browse inside the game. A <code>.tfm</code> you already have can be added with Add a file on the Mods screen.</p>';
         return;
       }
+      const wanted = new URLSearchParams(location.search).get('tag');
+      if (wanted) selectedTags.add(wanted.trim().toLowerCase());
       search.addEventListener('input', draw);
       draw();
     })

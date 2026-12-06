@@ -1488,6 +1488,7 @@ footer nav {
     grid-template-columns: 64px minmax(0, 1fr);
   }
 
+
   .mod-logo {
     width: 64px;
     height: 64px;
@@ -1497,6 +1498,163 @@ footer nav {
     grid-column: 1 / -1;
     justify-content: center;
   }
+}
+
+/* tags and the filter popup */
+
+.mod-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+
+.mod-tools .search {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.mod-tools .filter-open {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .mod-tools {
+    flex-wrap: wrap;
+  }
+
+  .mod-tools .search {
+    flex-basis: 100%;
+  }
+
+  .mod-tools .filter-open {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.filter-count {
+  font-weight: 800;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border: 2px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--brown-soft);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tag-pill:hover {
+  border-color: var(--orange);
+  color: var(--brown);
+  text-decoration: none;
+}
+
+.tag-pill span {
+  opacity: 0.65;
+}
+
+.tag-pill.is-on {
+  border-color: var(--brown);
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.mod-card .tag-pill {
+  align-self: flex-start;
+}
+
+.mod-page .tag-row {
+  margin: 0 0 16px;
+}
+
+.filter-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(30, 18, 8, 0.48);
+}
+
+.filter-popup[hidden] {
+  display: none;
+}
+
+.filter-card {
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  padding: 22px;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: 0 24px 50px rgba(30, 18, 8, 0.32);
+}
+
+.filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.filter-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--cream-2);
+  color: var(--brown);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filter-hint {
+  margin: 8px 0 16px;
+  color: var(--brown-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.filter-card .tag-row {
+  margin-bottom: 20px;
+}
+
+.filter-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 2px solid var(--hairline);
 }
 
 /* dark: follow the browser. Only the tokens change, so every rule above picks

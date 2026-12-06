@@ -114,6 +114,22 @@ function markdown(source, { dropTitle = '' } = {}) {
   return out.join('\n');
 }
 
+const TAG_ORDER = ['gameplay', 'practice', 'replay', 'overlay', 'analysis', 'theme'];
+
+// Tags are carried inside each mod, written in its @tags header. The order is
+// fixed so a card always leads with the same tag for the same mod.
+const normalizeTags = (value) => {
+  const list = Array.isArray(value) ? value : String(value || '').split(',');
+  return [...new Set(list.map((tag) => String(tag).trim().toLowerCase()).filter(Boolean))].sort((a, b) => {
+    const left = TAG_ORDER.indexOf(a);
+    const right = TAG_ORDER.indexOf(b);
+    if (left === -1 && right === -1) return a.localeCompare(b);
+    if (left === -1) return 1;
+    if (right === -1) return -1;
+    return left - right;
+  });
+};
+
 // Some builds were packed with the placeholder name from the template.
 const realAuthor = (value) => {
   const author = String(value || '').trim();
@@ -135,6 +151,7 @@ for (const file of readdirSync(TFM_DIR).sort()) {
     version: data.version || '1.0.0',
     api: data.api || 1,
     description: data.description || '',
+    tags: normalizeTags(data.tags),
     about: data.about || '',
     changelog: data.changelog || '',
     icon: data.icon || '',
@@ -171,6 +188,7 @@ const catalogue = mods.map((mod) => ({
   version: mod.version,
   api: mod.api,
   description: mod.description,
+  tags: mod.tags,
   about: mod.about,
   changelog: mod.changelog,
   icon: mod.iconPath,
@@ -180,6 +198,13 @@ const catalogue = mods.map((mod) => ({
 
 writeFileSync(path.join(ROOT, 'assets', 'data', 'mods.json'), `${JSON.stringify(catalogue, null, 2)}\n`, 'utf8');
 console.log(`assets/data/mods.json  ${catalogue.length} mods`);
+
+const tagLinks = (tags) =>
+  tags.length
+    ? `<div class="tag-row">${tags
+        .map((tag) => `<a class="tag-pill" href="../mods.html?tag=${encodeURIComponent(tag)}">${escapeHtml(tag)}</a>`)
+        .join('')}</div>`
+    : '';
 
 const page = (mod) => `<!doctype html>
 <html lang="en">
@@ -219,6 +244,7 @@ const page = (mod) => `<!doctype html>
       <h1>${escapeHtml(mod.name)} <span class="pill">${escapeHtml(mod.version)}</span></h1>
       <p class="mod-meta">by ${escapeHtml(mod.author)}</p>
       <p class="mod-desc">${escapeHtml(mod.description)}</p>
+      ${tagLinks(mod.tags)}
       <a class="btn" href="${mod.download}" download>Download</a>
     </div>
   </div>
