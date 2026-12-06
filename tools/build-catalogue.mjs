@@ -215,7 +215,7 @@ const page = (mod) => `<!doctype html>
   <meta name="description" content="${escapeHtml(mod.description)}">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=6">
+  <link rel="stylesheet" href="../styles.css?v=7">
 </head>
 <body>
 
