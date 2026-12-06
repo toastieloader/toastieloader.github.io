@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing a mod for Toast Flipper</title>
-  <meta name="description" content="The mod folder, the info header, the settings page and the assets a mod can use.">
+  <meta name="description" content="The mod folder, the info header, settings, keybinds, pause-menu controls and the assets a mod can use.">
   <link rel="canonical" href="https://toastieloader.github.io/docs/mod-api.html">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../styles.css?v=6">
@@ -37,6 +37,8 @@
     <a href="#m">What your script gets</a>
     <a href="#returns">What it returns</a>
     <a href="#settings">Settings</a>
+    <a href="#keybinds">Keybinds and hints</a>
+    <a href="#panel">Pause-menu controls</a>
     <a href="#assets">Images and sound</a>
   </aside>
 
@@ -69,6 +71,9 @@
       <tr><td><code>m.settings.get(key, fallback)</code></td><td>The saved value of a setting.</td></tr>
       <tr><td><code>m.settings.set(key, value)</code></td><td>Saves a value from the mod.</td></tr>
       <tr><td><code>m.settings.all()</code></td><td>All saved values for this mod.</td></tr>
+      <tr><td><code>m.keybinds.get(id, fallback)</code></td><td>The key the player has saved for one of your keybinds.</td></tr>
+      <tr><td><code>m.keybinds.label(value)</code></td><td>A key value written the way the player sees it, for your own text.</td></tr>
+      <tr><td><code>m.hud.panel(options)</code></td><td>Builds the mod's button and popup in the pause menu.</td></tr>
       <tr><td><code>m.assets.get(path)</code></td><td>A link to one of your packed files, ready to use.</td></tr>
       <tr><td><code>m.assets.list()</code></td><td>Every packed file path.</td></tr>
     </table>
@@ -78,8 +83,11 @@
     <pre><code>return {
   title: 'My Mod',
   settings: [ /* see below */ ],
+  keybinds: [ /* see below */ ],
   setEnabled(on) { /* Enable and Disable on the mod page */ },
   onSettingChange(key, value, all) { /* a setting was changed */ },
+  onKeybind(id, event) { /* return false to let the game see the key too */ },
+  onKeybindChange(id, value) { /* optional */ },
   dispose() { /* optional, runs before the mod is removed */ },
 };</code></pre>
     <p>All of these are optional. A mod with only a title works fine.</p>
@@ -102,6 +110,39 @@
     options: [{ value: 'honey', label: 'Honey' }, { value: 'jam', label: 'Jam' }] },
 ]</code></pre>
     <p>You can leave the type out. <code>options</code> means a dropdown, <code>min</code> and <code>max</code> mean a slider, a true or false <code>default</code> means a checkbox, and anything else is text.</p>
+
+    <h2 id="keybinds">Keybinds and hints</h2>
+    <p>A mod describes the keys it wants and the loader owns the binding. The player can change each key on the mod's <strong>Keybinds</strong> tab, and the choice is kept between launches.</p>
+    <pre><code>keybinds: [
+  { id: 'freeze', label: 'Freeze the game', default: 'KeyF',
+    description: 'Holds the simulation still while you look around.',
+    hint: () =&gt; (frozen ? 'Resume' : 'Freeze') },
+  { id: 'step', label: 'Step one frame', default: 'Period',
+    hint: 'Step one frame', when: () =&gt; frozen },
+],
+onKeybind(id, event) {
+  if (id === 'freeze') toggleFreeze();
+  return true;
+},
+onKeybindChange(id, value) { /* optional */ },</code></pre>
+    <p>Defaults are written like DOM key codes (<code>KeyQ</code>, <code>Digit1</code>, <code>F8</code>, <code>Period</code>), and plain names work too (<code>q</code>, <code>Shift+Q</code>, <code>.</code>). The loader normalises them, so <code>q</code> and <code>KeyQ</code> are the same binding. Clicking a key on the Keybinds tab captures the next press: Escape cancels, Backspace clears it, and a clash with another mod is shown on the row.</p>
+    <p>Keys are dispatched while a level is running, before the game acts on them. Typing in a field never fires a bind, and a disabled mod's keys are skipped. A mod can read a binding with <code>m.keybinds.get(id, fallback)</code> and format it with <code>m.keybinds.label(value)</code>.</p>
+    <p>Add <code>hint</code> to a binding and it appears in the key strip during play. <code>when</code> decides whether the hint is useful right now, so an off practice run shows F8 but not F9 or F10. <code>hint</code> may be a string or a function, and <code>when</code> can be left out for a key that is always useful.</p>
+    <pre><code>{ id: 'toggle', label: 'Practice on / off', default: 'F8',
+  hint: () =&gt; (practice ? 'Practice off' : 'Practice on') },
+{ id: 'checkpoint', label: 'Place a checkpoint', default: 'F9',
+  hint: 'Save checkpoint', when: () =&gt; practice },</code></pre>
+    <p>Hints are drawn only during a level and in the pause menu, never on other screens, and the strip hides itself when no hint applies. The player controls its visibility, corner, columns, size and whether only useful keys are shown on the loader's <strong>Loader</strong> tab, so do not hard-code a position in a mod.</p>
+
+    <h2 id="panel">Pause-menu controls</h2>
+    <p>Every mod gets one small button in the pause menu. Clicking it opens a popup with that mod's controls, so the level stays clear and the menu stays tidy. The loader draws the button and the popup, so every mod looks alike.</p>
+    <pre><code>const panel = m.hud.panel({ title: 'Example Mod', order: 10, badge: 'on' });
+const toggle = panel.button('On', () =&gt; { /* ... */ });
+const more = panel.button('More', () =&gt; { /* ... */ });
+panel.row(toggle, more);
+panel.setStatus('Running', 'good');   // or 'warn'
+panel.onUpdate(() =&gt; { /* refresh each tick */ });</code></pre>
+    <p>Put the mod's whole control set in the popup. <code>order</code> sets the button's place in the menu. <code>panel.setBadge(text)</code> shows a short state on the button, and <code>panel.setVisible(false)</code> keeps it built but out of the way while the mod is still running. The helpers are <code>add</code>, <code>row</code>, <code>button</code>, <code>setStatus</code>, <code>setBadge</code>, <code>setVisible</code>, <code>setExpanded</code>, <code>toggle</code> and <code>onUpdate</code>. <code>panel.destroy()</code> removes it. Clicking the button again, the close button, Escape or the backdrop closes the popup.</p>
 
     <h2 id="assets">Images and sound</h2>
     <p>Every file that is not a script and not one of the two markdown pages is packed with the mod, and you get a link you can use like a normal URL.</p>
