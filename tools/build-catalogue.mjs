@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TFM_DIR = path.resolve(process.argv[2] || path.join(ROOT, '..', 'mods', 'dist'));
 const RELEASE = 'https://github.com/toastieloader/mods/releases/download';
+const SITE = 'https://toastieloader.github.io';
 const KEY = Buffer.from('toast-flipper-modloader-tfm-v1', 'utf8');
 
 function unpack(text) {
@@ -213,9 +214,21 @@ const page = (mod) => `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(mod.name)} for Toast Flipper</title>
   <meta name="description" content="${escapeHtml(mod.description)}">
+  <link rel="canonical" href="${SITE}/mods/${mod.id}.html">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=9">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Toastie", "item": "${SITE}/" },
+      { "@type": "ListItem", "position": 2, "name": "Toast Flipper mods", "item": "${SITE}/mods.html" },
+      { "@type": "ListItem", "position": 3, "name": ${JSON.stringify(`${mod.name} for Toast Flipper`)}, "item": "${SITE}/mods/${mod.id}.html" }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -296,3 +309,74 @@ for (const mod of mods) {
   writeFileSync(path.join(ROOT, 'mods', `${mod.id}.html`), page(mod), 'utf8');
   console.log(`mods/${mod.id}.html  ${mod.version}`);
 }
+
+// ------------------------------------------------------------------ the list
+// The cards are written straight into mods.html, so the page a search engine
+// receives already holds every mod: its name, maker, description and tags. The
+// script on that page only searches and filters over these cards, and now also
+// only has to explain itself when the cards are missing.
+const ordered = [...mods].sort((a, b) => a.name.localeCompare(b.name));
+
+const tagPillHtml = (tags) => {
+  if (!tags.length) return '';
+  const first = escapeHtml(tags[0]);
+  const rest = tags.length > 1
+    ? ` <button class="tag-more" type="button" data-more-tag="${escapeHtml(tags.join(','))}" aria-label="Show all ${tags.length} tags">(+${tags.length - 1})</button>`
+    : '';
+  return `<span class="tag-pill" title="${escapeHtml(tags.join(', '))}">${first}${rest}</span>`;
+};
+
+const cardHtml = (mod) => `    <article class="mod-card">
+      <div class="mod-top">
+        <img class="mod-logo" src="${mod.iconPath}" alt="">
+        <div class="mod-title">
+          <h3><a href="mods/${encodeURIComponent(mod.id)}.html">${escapeHtml(mod.name)}</a></h3>
+          <p class="mod-sub">v${escapeHtml(mod.version)} &middot; by ${escapeHtml(mod.author)}</p>
+        </div>
+      </div>
+      <p class="mod-desc" title="${escapeHtml(mod.description)}">${escapeHtml(mod.description)}</p>
+      ${tagPillHtml(mod.tags)}
+      <div class="mod-foot">
+        <a class="btn small" href="${escapeHtml(mod.download)}" download>Download</a>
+        <a class="mod-link" href="mods/${encodeURIComponent(mod.id)}.html">What it includes</a>
+      </div>
+    </article>`;
+
+// A list of the mods as data, so a search engine can read the page as one set
+// of items instead of a run of independent cards.
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Toast Flipper mods',
+  numberOfItems: ordered.length,
+  itemListElement: ordered.map((mod, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: mod.name,
+    url: `${SITE}/mods/${mod.id}.html`,
+  })),
+};
+
+const LIST_PAGE = path.join(ROOT, 'mods.html');
+const CARDS = /(<!-- catalogue:cards:start -->)[\s\S]*?(<!-- catalogue:cards:end -->)/;
+const ITEM_LIST = /(<!-- catalogue:itemlist:start -->)[\s\S]*?(<!-- catalogue:itemlist:end -->)/;
+
+let listPage = readFileSync(LIST_PAGE, 'utf8');
+if (!CARDS.test(listPage) || !ITEM_LIST.test(listPage)) {
+  throw new Error('mods.html lost its catalogue markers');
+}
+
+// The cards are inserted through a function, so a `$` inside a mod description
+// is written as it is instead of being read as a replacement pattern.
+listPage = listPage
+  .replace(CARDS, (_, start, end) => `${start}\n${ordered.map(cardHtml).join('\n')}\n    ${end}`)
+  .replace(ITEM_LIST, (_, start, end) => {
+    const json = JSON.stringify(itemList, null, 2)
+      .split('\n')
+      .map((line) => `  ${line}`)
+      .join('\n');
+    return `${start}\n  <script type="application/ld+json">\n${json}\n  </script>\n  ${end}`;
+  });
+
+writeFileSync(LIST_PAGE, listPage, 'utf8');
+console.log(`mods.html  ${ordered.length} cards`);
