@@ -19,6 +19,7 @@ assets/toastie-logo.png    the logo
 assets/toastie-512.png     smaller sizes made from the logo
 assets/favicon.ico         the browser tab icon
 assets/og.png              the image shown when the site is shared
+assets/og.jpg              the same image as JPEG, which is what the pages link
 assets/data/mods.json      the mod list shown on mods.html
 ```
 

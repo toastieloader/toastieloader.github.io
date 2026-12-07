@@ -215,6 +215,20 @@ const page = (mod) => `<!doctype html>
   <title>${escapeHtml(mod.name)} for Toast Flipper</title>
   <meta name="description" content="${escapeHtml(mod.description)}">
   <link rel="canonical" href="${SITE}/mods/${mod.id}.html">
+  <meta property="og:site_name" content="Toastie">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(mod.name)} for Toast Flipper">
+  <meta property="og:description" content="${escapeHtml(mod.description)}">
+  <meta property="og:url" content="${SITE}/mods/${mod.id}.html">
+  <meta property="og:image" content="${SITE}/assets/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Toastie logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(mod.name)} for Toast Flipper">
+  <meta name="twitter:description" content="${escapeHtml(mod.description)}">
+  <meta name="twitter:image" content="${SITE}/assets/og.jpg">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=9">
