@@ -31,7 +31,7 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Windows",
     "description": "A mod loader for Toast Flipper. It starts the game with the mods in a folder and leaves the game files alone.",
-    "softwareVersion": "1.5.2",
+    "softwareVersion": "1.6.0",
     "url": "https://toastieloader.github.io/",
     "downloadUrl": "https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -70,7 +70,7 @@
       <p class="facts">
         <span>Windows</span>
         <span>Free</span>
-        <span>Version 1.5.2</span>
+        <span>Version 1.6.0</span>
       </p>
     </div>
     <div class="hero-art">
@@ -128,43 +128,40 @@
 
   <section data-reveal id="whats-new">
     <div class="section-head">
-      <p class="eyebrow">New in 1.5.2</p>
-      <h2>Find a mod by its tag</h2>
-      <p class="sub">Installed mods now show their tags too, both on the site and in the game. The count beside a tag opens that mod's full tag list, and the <strong>Filters</strong> button from 1.5.1 still toggles tags and the On and Off states.</p>
+      <p class="eyebrow">New in 1.6.0</p>
+      <h2>Mod files are encrypted</h2>
+      <p class="sub">Every build is sealed before it ships. Opening a <code>.tfm</code> as text no longer shows the mod's code, and a file changed after it was built is refused. The name is unchanged, and older <code>.tfm</code> files still load.</p>
     </div>
     <div class="grid grid-3">
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-            <path d="M7 8h10M7 12h6"></path>
-            <path d="M7 16h4"></path>
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
           </svg>
         </div>
-        <h3>One button per mod</h3>
-        <p>The pause menu has one small button for each mod. Click it for that mod's full controls in a popup, so nothing sits over the level and the left side of the menu stays clear.</p>
+        <h3>Sealed builds</h3>
+        <p>Each <code>.tfm</code> is encrypted with AES-256-GCM, so the download no longer exposes the mod's code or its files.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="6" width="18" height="12" rx="2"></rect>
-            <path d="M7 10h.01M11 10h.01M15 10h.01M19 10h.01M7 14h.01M11 14h.01M15 14h.01M19 14h.01"></path>
+            <path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"></path>
+            <path d="m9 12 2 2 4-4"></path>
           </svg>
         </div>
-        <h3>Keys you can change</h3>
-        <p>Every mod key can be rebound on its Keybinds tab. A small hint strip during play shows only what applies right now: F8 stays visible with practice off, and F9 and F10 appear when it is on.</p>
+        <h3>Checked for changes</h3>
+        <p>Every build is authenticated. A single changed byte makes the loader refuse the file instead of running half a mod.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h10M18 17h2"></path>
-            <circle cx="16" cy="7" r="2"></circle>
-            <circle cx="8" cy="12" r="2"></circle>
-            <circle cx="16" cy="17" r="2"></circle>
+            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+            <path d="M14 3v6h6"></path>
           </svg>
         </div>
-        <h3>The loader has settings too</h3>
-        <p>The new Loader tab controls where hints appear, their corner, one or two columns, size, whether only useful keys are listed, which side the pause buttons sit on, badges and popup width.</p>
+        <h3>Still one file</h3>
+        <p>The name, the folder and the download button are unchanged. Mods built before this update still load.</p>
       </article>
     </div>
   </section>
