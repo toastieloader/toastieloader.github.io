@@ -14,7 +14,7 @@
     "changelog": "# Changelog\n\n## 1.4.0\n\n- The whole log now lives in the pause-menu popup: attempts, clears, best, target, deaths, saved replays, Replays and Reset counters. The duplicate card at the top left of the pause menu is gone.\n- Gameplay hints show L for the replay list, and K for racing only when runs are picked.\n\n## 1.3.0\n\n- An on-screen Attempt Log card with the attempt count, a Replays button and a race switch.\n- Keys to open the replay list and toggle racing, rebindable from the mod's Keybinds tab.\n\n## 1.2.0\n\n- Settings for how many replays are kept, showing counters, numbering the ghosts and auto-picking a new best.\n\n## 1.1.0\n\n- Saves the best 20 attempts per story level as replays, clears first and fastest first.\n- Replays open from the pause menu with a checkbox per run, Select all, Clear picks and Delete replays.\n- Every picked replay races together on the run clock, drawn with the game's ghost art.\n- Replays and picks stay on this PC and are never uploaded.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/attempt-log%401.4.0/attempt-log.tfm",
-    "sha256": "041bbdd9e29aae900a9c3f29793944b5f14cb8db918d79db33ec03aca2bb71bf"
+    "sha256": "ca3cc326214b772ac20dec9d9318eef2f7c153290729b9e1b84947baea8aaf1c"
   },
   {
     "id": "dark-theme",
@@ -30,7 +30,7 @@
     "changelog": "# Changelog\n\n## 1.4.0\n\n- Themes the gameplay key hints and the loader's own settings page.\n- A gameplay hint for F7 that follows the theme state.\n\n## 1.3.0\n\n- An on-screen Dark Theme card with a theme switch and a quick darkness slider.\n- A theme toggle key, rebindable from the mod's Keybinds tab.\n- Themes the loader's pause-menu mod buttons, popups and keybind controls.\n\n## 1.2.0\n\n- Darkness slider for how far light surfaces are taken down.\n- Minimum text contrast slider, with the game's own readable colours left alone.\n- Setting to keep pictures and wooden frames at full brightness.\n- Theme changes re-solve the screen immediately instead of waiting for a new screen.\n\n## 1.1.0\n\n- Teamed the practice, attempt log, frame stepper and replay screens, which keep their colours in their own stylesheet instead of inline styles.\n- The page and the game's common cream panels start dark, so opening a screen no longer flashes light for a frame before the theme is solved.\n- Replay list and its buttons are themed with the rest.\n\n## 1.0.0\n\n- Dark theme for every menu, driven by the game's Dark mode setting.\n- Text colour solved against the surface behind it.\n- New screens are themed as they appear.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/dark-theme%401.4.0/dark-theme.tfm",
-    "sha256": "ce765f921c5448a97890f3e5b652acc426eb1ea531b898c4380538dab90a15d3"
+    "sha256": "f6a3162008646edbd991723c663365cd3a693ed0694e11fcdf7d386e704992b2"
   },
   {
     "id": "death-markers",
@@ -47,7 +47,7 @@
     "changelog": "# Changelog\n\n## 1.3.0\n\n- A gameplay hint for M that follows the markers' state.\n\n## 1.2.0\n\n- An on-screen Death Markers card with the death and hotspot count, a switch and a clear button.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Deaths now group into cause-coloured hotspots with a count, instead of one cross per death.\n- Hot glow scales with how many deaths are at that spot, and a fresh hotspot pulses.\n- A recap appears after every death: how many times you have died there, the cause and the level total.\n- Settings for hotspots, heat glow, cause labels, the recap, grouping distance, deaths kept, opacity and marker size.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/death-markers%401.3.0/death-markers.tfm",
-    "sha256": "09645759e0d1a6c964c28f6991f8b1e17edec94dd84b6f1d0ffebfca8e727b62"
+    "sha256": "4c845b1a1c2daf27ba8b8ccd206b58e600880fa72aba3286ed6559665fb00bb7"
   },
   {
     "id": "frame-stepper",
@@ -65,7 +65,7 @@
     "changelog": "# Changelog\n\n## 1.5.0\n\n- Freezing or stepping now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.\n- Loading a level starts a fresh, ranked attempt.\n\n## 1.4.0\n\n- Gameplay hints: F shows Freeze, then F Resume plus the step keys while frozen.\n\n## 1.3.0\n\n- Freezing now holds the simulation itself, so the game really stops during play instead of only the clock.\n- An on-screen Frame Stepper panel with Freeze, Step and Big step.\n- Keys for freeze and both step sizes, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Settings for the small and big step sizes.\n- Setting to hide the Frame Stepper panel while keeping the mod enabled.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/frame-stepper%401.5.0/frame-stepper.tfm",
-    "sha256": "e76329b4d8b92ba9e000d61870698029045c6f3cb041e76c31b941239d6f08f7"
+    "sha256": "3746572ebc0814f5db6b0348ba3b70c60ca2f95f309fd141ddd79685a5d38b17"
   },
   {
     "id": "hitbox-viewer",
@@ -82,7 +82,7 @@
     "changelog": "# Changelog\n\n## 1.4.0\n\n- Showing the boxes now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.\n- Loading a level with the boxes on, or turning them on during a run, marks that attempt.\n\n## 1.3.0\n\n- A gameplay hint for H that follows the boxes' state.\n\n## 1.2.0\n\n- An on-screen Hitbox Viewer panel with live switches for boxes, labels and level geometry.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Settings for level geometry, the toast box, the goal radius, box opacity and line width.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/hitbox-viewer%401.4.0/hitbox-viewer.tfm",
-    "sha256": "9fc3218dc19597d6a45bc269127191c9e76c970c55ebcba7289f76fb369820de"
+    "sha256": "b2606a1aa84b02c952b7d06f0c5738cbe4fe723fd5018b589483851ab7441e80"
   },
   {
     "id": "personal-ghost",
@@ -99,7 +99,7 @@
     "changelog": "# Changelog\n\n## 1.4.0\n\n- A gameplay hint for G that follows the ghost's state.\n\n## 1.3.0\n\n- An on-screen Personal Ghost card with this level's best time, a switch and a clear button.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.2.0\n\n- Settings to hide the time label and match the leaderboard ghost skin.\n- Setting to show your ghost only while racing a leaderboard ghost.\n\n## 1.1.0\n\n- Your ghost is now drawn alongside the leaderboard ghost instead of replacing it, so both are visible at once.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/personal-ghost%401.4.0/personal-ghost.tfm",
-    "sha256": "41f5b5154c4bece681c3723469daa8361929d2f0039996fd359e8f6750b60f5e"
+    "sha256": "ac7541312cfce334efae8abcd06edd889575d1a9159eeefff9b84ea6832cbabd"
   },
   {
     "id": "practice-mode",
@@ -116,7 +116,7 @@
     "changelog": "# Changelog\n\n## 1.3.0\n\n- The pause-menu popup now holds all four controls, including Clear checkpoints. The separate Practice dock on the left is gone.\n- F9 and F10 hints appear only while practice is on; F8 stays visible so practice can be started from the level.\n\n## 1.2.0\n\n- An on-screen Practice card with Practice, Place checkpoint and Checkpoints buttons.\n- Practice, checkpoint and checkpoint-list keys, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Setting to hide the Practice panel in the pause menu while leaving practice working.\n- Setting for the timer text shown while practice is on.\n\n## 1.0.0\n\n- Practice panel in the pause menu with Practice on/off, Place checkpoint, Checkpoints and Clear checkpoints. No mod keybinds.\n- Multiple checkpoints with a clickable jump list.\n- Full level-state snapshot: toast, clock, stoves, drawers, forks, buttons, barriers, plates, saws, sky cutter and boss.\n- Auto checkpoints that only fire when a landing makes real progress.\n- The run timer is replaced with **Practice Mode** while practice is on.\n- Uploads, personal bests, crumbs, unlocks and clear achievements are blocked while practice is on.\n- Leaving practice restores progression and resets the level to the toaster.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/practice-mode%401.3.0/practice-mode.tfm",
-    "sha256": "0c0541b6ccd37ca7ac1869c57e1a2bd5d77af1fd5e2999f1f2d036a05aaffbcd"
+    "sha256": "0a64fdfe018b60055e01752f489a854289b27958088f1ad1e2bd94f617cce726"
   },
   {
     "id": "slow-motion",
@@ -133,6 +133,6 @@
     "changelog": "# Changelog\n\n## 1.4.0\n\n- Gameplay hints: V shows the toggle, and [ and ] appear only while the speed is below 100%.\n\n## 1.3.0\n\n- Slowing now takes fewer simulation steps per second, so the toast and every hazard really do move slower and the run timer slows with them.\n- Removed the corner speed badge.\n- The pause-menu button opens the speed controls in a popup.\n\n## 1.2.0\n\n- An on-screen Slow Motion panel with a normal/practice switch, slower and faster buttons and a speed slider.\n- Toggle, slow down and speed up keys, rebindable from the mod's Keybinds tab.\n- A setting for the speed the toggle lands on.\n\n## 1.1.0\n\n- Speed badge in the corner while the game runs below normal speed.\n- Setting to return to 100% after a death.\n- Settings for the badge.\n\n## 1.0.0\n\n- First release.\n",
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/slow-motion%401.4.0/slow-motion.tfm",
-    "sha256": "bc5c709348eac27060658002b1fcf59970d08e646981f57ac9ebe1fc681f9d16"
+    "sha256": "2f81e7001c133b09adcab30b846864bd3757e6ef676d38054b3783a72fcb9115"
   }
 ]

@@ -9,6 +9,7 @@
  *   node tools/build-catalogue.mjs ../mods/dist
  */
 import { createDecipheriv, createHash, hkdfSync } from 'node:crypto';
+import { inflateRawSync } from 'node:zlib';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,16 +18,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TFM_DIR = path.resolve(process.argv[2] || path.join(ROOT, '..', 'mods', 'dist'));
 const RELEASE = 'https://github.com/toastieloader/mods/releases/download';
 const SITE = 'https://toastieloader.github.io';
-// TFM2 files are encrypted with the loader's key. That key is not kept in this
+// Packed mods are sealed with the loader's key. That key is not kept in this
 // public repository, so a rebuild of the catalogue asks for it once:
 //
 //   TFM_KEY=<64 hex characters> node tools/build-catalogue.mjs ../mods/dist
 //
-const LEGACY_KEY = Buffer.from('toast-flipper-modloader-tfm-v1', 'utf8');
-const KEY_INFO = Buffer.from('toastie-tfm2-payload', 'utf8');
+const MAGIC = Buffer.from([0xb7, 0x51, 0x2e, 0xa4, 0x13, 0x6d, 0xc9, 0x03]);
+const CONTAINER = 3;
 const SALT_BYTES = 16;
 const IV_BYTES = 12;
 const TAG_BYTES = 16;
+const SEAL_BYTES = SALT_BYTES + IV_BYTES + TAG_BYTES;
+const PREFIX = MAGIC.length + 4;
+const HEADER_INFO = Buffer.from('tfm3:header', 'utf8');
+const partInfo = (name) => Buffer.from(`tfm3:part:${name}`, 'utf8');
 let cachedKey = null;
 
 function loaderKey() {
@@ -34,40 +39,61 @@ function loaderKey() {
   const hex = String(process.env.TFM_KEY || '').trim();
   if (!/^[0-9a-f]{64}$/i.test(hex)) {
     throw new Error(
-      'TFM2 mods need the loader key. Set TFM_KEY to the 64-character hex key and run this again.',
+      'Packed mods need the loader key. Set TFM_KEY to the 64-character hex key and run this again.',
     );
   }
   cachedKey = Buffer.from(hex, 'hex');
   return cachedKey;
 }
 
-function unpack(text) {
-  const lines = String(text).split(/\r?\n/);
-  const header = (lines[0] || '').trim();
-  const body = lines.slice(1).join('').trim();
-  if (!body) throw new Error('TFM mod file is empty');
+function openBlock(record, info, aad) {
+  if (record.length <= SEAL_BYTES) throw new Error('short block');
+  const decipher = createDecipheriv(
+    'aes-256-gcm',
+    Buffer.from(hkdfSync('sha256', loaderKey(), record.subarray(0, SALT_BYTES), info, 32)),
+    record.subarray(SALT_BYTES, SALT_BYTES + IV_BYTES),
+  );
+  decipher.setAAD(aad);
+  decipher.setAuthTag(record.subarray(SALT_BYTES + IV_BYTES, SEAL_BYTES));
+  return inflateRawSync(Buffer.concat([decipher.update(record.subarray(SEAL_BYTES)), decipher.final()]));
+}
 
-  if (header === 'TFM1') {
-    const bytes = Buffer.from(body, 'base64');
-    for (let i = 0; i < bytes.length; i++) bytes[i] ^= LEGACY_KEY[i % LEGACY_KEY.length];
-    return JSON.parse(bytes.toString('utf8'));
+// The header is sealed too, so a wrong key fails here before anything else.
+function unpack(bytes) {
+  const lead = bytes.subarray(0, 4).toString('latin1');
+  if (lead === 'TFM1' || lead === 'TFM2') throw new Error('packed for an older Toastie');
+  if (bytes.length < PREFIX + SEAL_BYTES || !bytes.subarray(0, MAGIC.length).equals(MAGIC)) {
+    throw new Error('not a packed mod file');
   }
 
-  if (header !== 'TFM2') throw new Error('not a TFM mod file');
+  const size = bytes.readUInt32BE(MAGIC.length);
+  const bodyStart = PREFIX + SEAL_BYTES + size;
+  if (size < 1 || bodyStart > bytes.length) throw new Error('packed mod file is damaged');
 
-  const bytes = Buffer.from(body, 'base64');
-  if (bytes.length <= SALT_BYTES + IV_BYTES + TAG_BYTES) throw new Error('TFM mod file is damaged');
-  const salt = bytes.subarray(0, SALT_BYTES);
-  const iv = bytes.subarray(SALT_BYTES, SALT_BYTES + IV_BYTES);
-  const tag = bytes.subarray(SALT_BYTES + IV_BYTES, SALT_BYTES + IV_BYTES + TAG_BYTES);
-  const ciphertext = bytes.subarray(SALT_BYTES + IV_BYTES + TAG_BYTES);
+  const header = JSON.parse(
+    openBlock(bytes.subarray(PREFIX, bodyStart), HEADER_INFO, MAGIC).toString('utf8'),
+  );
+  if (header.v !== CONTAINER) throw new Error(`unsupported container: ${header.v}`);
 
-  const key = Buffer.from(hkdfSync('sha256', loaderKey(), salt, KEY_INFO, 32));
-  const decipher = createDecipheriv('aes-256-gcm', key, iv);
-  decipher.setAAD(Buffer.from('TFM2', 'utf8'));
-  decipher.setAuthTag(tag);
-  const payload = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
-  return JSON.parse(payload);
+  const mod = { format: 1, modules: {}, assets: {} };
+  for (const entry of header.parts) {
+    const name = String(entry.n || '');
+    const start = bodyStart + Number(entry.o);
+    const end = start + Number(entry.l);
+    if (start < bodyStart || end > bytes.length || end <= start) throw new Error('damaged block');
+    const plain = openBlock(bytes.subarray(start, end), partInfo(name), partInfo(name));
+
+    if (name === 'meta') Object.assign(mod, JSON.parse(plain.toString('utf8')));
+    else if (name.startsWith('module:')) mod.modules[name.slice(7)] = plain.toString('utf8');
+    else if (name.startsWith('asset:')) {
+      mod.assets[name.slice(6)] = {
+        mime: String(entry.m || 'application/octet-stream'),
+        base64: plain.toString('base64'),
+      };
+    }
+  }
+
+  return mod;
 }
 
 const escapeHtml = (text) =>
@@ -182,13 +208,13 @@ const realAuthor = (value) => {
 const mods = [];
 for (const file of readdirSync(TFM_DIR).sort()) {
   if (!file.toLowerCase().endsWith('.tfm')) continue;
-  const text = readFileSync(path.join(TFM_DIR, file), 'utf8');
-  const data = unpack(text);
+  const bytes = readFileSync(path.join(TFM_DIR, file));
+  const data = unpack(bytes);
   const id = data.name;
   mods.push({
     id,
     file,
-    text,
+    packed: bytes,
     name: data.title || data.name,
     author: realAuthor(data.author),
     version: data.version || '1.0.0',
@@ -221,7 +247,7 @@ for (const mod of mods) {
   }
   mod.iconPath = iconPath;
   mod.download = `${RELEASE}/${encodeURIComponent(`${mod.id}@${mod.version}`)}/${mod.file}`;
-  mod.sha256 = createHash('sha256').update(mod.text, 'utf8').digest('hex');
+  mod.sha256 = createHash('sha256').update(mod.packed).digest('hex');
 }
 
 const catalogue = mods.map((mod) => ({

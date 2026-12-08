@@ -31,7 +31,7 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Windows",
     "description": "A mod loader for Toast Flipper. It starts the game with the mods in a folder and leaves the game files alone.",
-    "softwareVersion": "1.6.0",
+    "softwareVersion": "1.7.0",
     "url": "https://toastieloader.github.io/",
     "downloadUrl": "https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -70,7 +70,7 @@
       <p class="facts">
         <span>Windows</span>
         <span>Free</span>
-        <span>Version 1.6.0</span>
+        <span>Version 1.7.0</span>
       </p>
     </div>
     <div class="hero-art">
@@ -128,9 +128,9 @@
 
   <section data-reveal id="whats-new">
     <div class="section-head">
-      <p class="eyebrow">New in 1.6.0</p>
-      <h2>Mod files are encrypted</h2>
-      <p class="sub">Every build is sealed before it ships. Opening a <code>.tfm</code> as text no longer shows the mod's code, and a file changed after it was built is refused. The name is unchanged, and older <code>.tfm</code> files still load.</p>
+      <p class="eyebrow">New in 1.7.0</p>
+      <h2>Mod files are sealed in layers</h2>
+      <p class="sub">Every build is packed into a binary container and sealed part by part before it ships. There is no readable text in a <code>.tfm</code>, and a file changed after it was built is refused. The name is unchanged. Files packed by an earlier Toastie need downloading again.</p>
     </div>
     <div class="grid grid-3">
       <article class="card">
@@ -141,7 +141,7 @@
           </svg>
         </div>
         <h3>Sealed builds</h3>
-        <p>Each <code>.tfm</code> is encrypted with AES-256-GCM, so the download no longer exposes the mod's code or its files.</p>
+        <p>Each part of a <code>.tfm</code> is compressed and encrypted with AES-256-GCM, so a download no longer exposes the mod's code or its files.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
