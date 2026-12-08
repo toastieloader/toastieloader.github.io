@@ -8,7 +8,7 @@
  * Run from the site folder:
  *   node tools/build-catalogue.mjs ../mods/dist
  */
-import { createHash } from 'node:crypto';
+import { createDecipheriv, createHash, hkdfSync } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,15 +17,57 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TFM_DIR = path.resolve(process.argv[2] || path.join(ROOT, '..', 'mods', 'dist'));
 const RELEASE = 'https://github.com/toastieloader/mods/releases/download';
 const SITE = 'https://toastieloader.github.io';
-const KEY = Buffer.from('toast-flipper-modloader-tfm-v1', 'utf8');
+// TFM2 files are encrypted with the loader's key. That key is not kept in this
+// public repository, so a rebuild of the catalogue asks for it once:
+//
+//   TFM_KEY=<64 hex characters> node tools/build-catalogue.mjs ../mods/dist
+//
+const LEGACY_KEY = Buffer.from('toast-flipper-modloader-tfm-v1', 'utf8');
+const KEY_INFO = Buffer.from('toastie-tfm2-payload', 'utf8');
+const SALT_BYTES = 16;
+const IV_BYTES = 12;
+const TAG_BYTES = 16;
+let cachedKey = null;
+
+function loaderKey() {
+  if (cachedKey) return cachedKey;
+  const hex = String(process.env.TFM_KEY || '').trim();
+  if (!/^[0-9a-f]{64}$/i.test(hex)) {
+    throw new Error(
+      'TFM2 mods need the loader key. Set TFM_KEY to the 64-character hex key and run this again.',
+    );
+  }
+  cachedKey = Buffer.from(hex, 'hex');
+  return cachedKey;
+}
 
 function unpack(text) {
   const lines = String(text).split(/\r?\n/);
-  if (lines[0].trim() !== 'TFM1') throw new Error('not a TFM mod file');
+  const header = (lines[0] || '').trim();
   const body = lines.slice(1).join('').trim();
+  if (!body) throw new Error('TFM mod file is empty');
+
+  if (header === 'TFM1') {
+    const bytes = Buffer.from(body, 'base64');
+    for (let i = 0; i < bytes.length; i++) bytes[i] ^= LEGACY_KEY[i % LEGACY_KEY.length];
+    return JSON.parse(bytes.toString('utf8'));
+  }
+
+  if (header !== 'TFM2') throw new Error('not a TFM mod file');
+
   const bytes = Buffer.from(body, 'base64');
-  for (let i = 0; i < bytes.length; i++) bytes[i] ^= KEY[i % KEY.length];
-  return JSON.parse(bytes.toString('utf8'));
+  if (bytes.length <= SALT_BYTES + IV_BYTES + TAG_BYTES) throw new Error('TFM mod file is damaged');
+  const salt = bytes.subarray(0, SALT_BYTES);
+  const iv = bytes.subarray(SALT_BYTES, SALT_BYTES + IV_BYTES);
+  const tag = bytes.subarray(SALT_BYTES + IV_BYTES, SALT_BYTES + IV_BYTES + TAG_BYTES);
+  const ciphertext = bytes.subarray(SALT_BYTES + IV_BYTES + TAG_BYTES);
+
+  const key = Buffer.from(hkdfSync('sha256', loaderKey(), salt, KEY_INFO, 32));
+  const decipher = createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAAD(Buffer.from('TFM2', 'utf8'));
+  decipher.setAuthTag(tag);
+  const payload = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8');
+  return JSON.parse(payload);
 }
 
 const escapeHtml = (text) =>
