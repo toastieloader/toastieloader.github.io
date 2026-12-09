@@ -106,6 +106,36 @@ nav a[aria-current="page"] {
   color: var(--brown);
 }
 
+.mod-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown-soft);
+  white-space: nowrap;
+}
+
+.mod-lang select {
+  font: inherit;
+  color: var(--brown);
+  background: var(--cream);
+  border: 2px solid var(--brown);
+  border-radius: 999px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  header .shell {
+    flex-wrap: wrap;
+  }
+
+  .mod-lang {
+    margin-left: auto;
+  }
+}
+
 /* hero */
 
 .hero {

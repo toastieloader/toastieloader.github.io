@@ -12,6 +12,44 @@
     ],
     "about": "# Attempt Log\n\nA record of how a level has been treating you, with replays you can race.\n\nAn **Attempt Log** button sits in the pause menu and opens the whole log: attempts, clears, best time, target time, the most common cause of death and the saved replay count for the level you are playing. Nothing sits over the level or beside the pause menu.\n\nThe numbers are counted across attempts and kept between launches, per level. **Reset counters** clears the current level's counters. Saved replays stay.\n\n## Replays\n\nEvery attempt is recorded: the game already samples a ghost for it, and this mod keeps those frames. The **best 20 attempts per level** are saved on this PC, ordered with clears first (fastest first) and failed tries after them (longest first).\n\nPress **Replays** in the log popup, or **L** during a run, to open the list:\n\n- Tick any runs you want to race. There is no limit below the 20 saved.\n- **Select all** ticks every saved run, **Clear picks** empties the selection.\n- **Race picked** turns playback on or off.\n- **Delete replays** removes the saved runs for this level after a second click.\n\nPicked runs all play together during your next attempt, on the same timer and through the game's own ghost drawing. Each is labelled `#1` to `#20` in list order. Clips are sampled to fit the storage budget, so very long runs keep their shape at a slightly lower sampling rate.\n\nReplays are never uploaded, and racing them does not change the leaderboard.\n\n## Keys\n\nBoth keys can be changed on the mod's **Keybinds** tab:\n\n- **L** opens or closes the replay list during a run.\n- **K** turns replay racing on or off.\n\n## Settings\n\n- **Show the attempt counters** in the popup.\n- **Race picked replays** and **Number the replay ghosts**.\n- **Replays kept per level** from 5 to 20.\n- **Pick a new best automatically** so the next attempt races the run you just set.\n- **Show Attempt Log in the mods menu** hides the pause-menu button while L and K keep working.\n",
     "changelog": "# Changelog\n\n## 1.5.0\n\n- All mod text is translated into the nine game languages: English, French,\n  Italian, German, Spanish, Simplified Chinese, Japanese, Korean and Brazilian\n  Portuguese.\n\n## 1.4.0\n\n- The whole log now lives in the pause-menu popup: attempts, clears, best, target, deaths, saved replays, Replays and Reset counters. The duplicate card at the top left of the pause menu is gone.\n- Gameplay hints show L for the replay list, and K for racing only when runs are picked.\n\n## 1.3.0\n\n- An on-screen Attempt Log card with the attempt count, a Replays button and a race switch.\n- Keys to open the replay list and toggle racing, rebindable from the mod's Keybinds tab.\n\n## 1.2.0\n\n- Settings for how many replays are kept, showing counters, numbering the ghosts and auto-picking a new best.\n\n## 1.1.0\n\n- Saves the best 20 attempts per story level as replays, clears first and fastest first.\n- Replays open from the pause menu with a checkbox per run, Select all, Clear picks and Delete replays.\n- Every picked replay races together on the run clock, drawn with the game's ghost art.\n- Replays and picks stay on this PC and are never uploaded.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Attempt Log",
+        "description": "Keep per-level attempts and the best 20 replays, then race any number of them together, all on this PC."
+      },
+      "fr": {
+        "name": "Journal des essais",
+        "description": "Garde les essais et les 20 meilleurs replays de chaque niveau, puis les fait courir ensemble, sur ce PC."
+      },
+      "it": {
+        "name": "Registro tentativi",
+        "description": "Tiene i tentativi e i 20 migliori replay di ogni livello, poi li fa correre insieme, su questo PC."
+      },
+      "de": {
+        "name": "Versuchstagebuch",
+        "description": "Merkt sich Versuche und die 20 besten Replays je Level und lässt sie zusammen auf diesem PC laufen."
+      },
+      "es": {
+        "name": "Registro de intentos",
+        "description": "Guarda los intentos y las 20 mejores repeticiones de cada nivel, y las hace correr juntas en este PC."
+      },
+      "pt": {
+        "name": "Registro de tentativas",
+        "description": "Guarda as tentativas e os 20 melhores replays de cada fase e faz todos correrem juntos neste PC."
+      },
+      "zh": {
+        "name": "尝试记录",
+        "description": "记录每关的尝试和最好的 20 个回放，并让它们在本机同时竞速。"
+      },
+      "ja": {
+        "name": "アテンプトログ",
+        "description": "レベルごとの試行とベスト20リプレイを保存し、このPC上でまとめてレースできます。"
+      },
+      "ko": {
+        "name": "시도 기록",
+        "description": "레벨별 시도와 최고 20개 리플레이를 저장하고, 이 PC에서 함께 경주합니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/attempt-log%401.5.0/attempt-log.tfm",
     "sha256": "19c16c337702fb878aa10c9557336090bfd987e738bd313d7a812b38705a7960"
@@ -28,6 +66,44 @@
     ],
     "about": "# Dark Theme\n\nA dark theme for the whole game, not just the kitchen.\n\nThe **Dark mode** switch in Settings > Graphics only dims the background behind a level. Everything on top of it stays light: the title screen, shop, collection, settings, community levels, races, editor and the Mods screen. Dark Theme takes all of that dark too.\n\nIt follows that same switch. Turn Dark mode on and the game is dark. Turn it off and the normal look comes straight back.\n\n## What it does\n\n- Darkens backgrounds while keeping their warm hue.\n- Solves text colours against the surface they actually sit on, so labels stay readable.\n- Softens borders without hiding them.\n- Dims pictures rather than recolouring them, so the art still looks like the art.\n- Themes screens added later, including ones from a game update or another mod, because it watches the page instead of keeping a list of menus.\n- Themes every mod button, popup, keybind control and the gameplay key hints that ship with the pack.\n- Starts the page dark, so a screen that appears later does not flash light before its colours are solved.\n\n## Settings\n\n- **Darkness** changes how far light surfaces are taken down.\n- **Minimum text contrast** decides how strict the text solver is. Colours that already pass are left as the game drew them.\n- **Dim pictures and frames** keeps artwork at full brightness when turned off.\n- **Show the Dark Theme panel** puts a button in the pause menu that opens a theme switch and a quick darkness slider.\n\n**F7** switches the dark theme at any time, in a level or a menu. Rebind it on the mod's **Keybinds** tab.\n",
     "changelog": "# Changelog\n\n## 1.5.0\n\n- All mod text is translated into the nine game languages.\n\n## 1.4.0\n\n- Themes the gameplay key hints and the loader's own settings page.\n- A gameplay hint for F7 that follows the theme state.\n\n## 1.3.0\n\n- An on-screen Dark Theme card with a theme switch and a quick darkness slider.\n- A theme toggle key, rebindable from the mod's Keybinds tab.\n- Themes the loader's pause-menu mod buttons, popups and keybind controls.\n\n## 1.2.0\n\n- Darkness slider for how far light surfaces are taken down.\n- Minimum text contrast slider, with the game's own readable colours left alone.\n- Setting to keep pictures and wooden frames at full brightness.\n- Theme changes re-solve the screen immediately instead of waiting for a new screen.\n\n## 1.1.0\n\n- Teamed the practice, attempt log, frame stepper and replay screens, which keep their colours in their own stylesheet instead of inline styles.\n- The page and the game's common cream panels start dark, so opening a screen no longer flashes light for a frame before the theme is solved.\n- Replay list and its buttons are themed with the rest.\n\n## 1.0.0\n\n- Dark theme for every menu, driven by the game's Dark mode setting.\n- Text colour solved against the surface behind it.\n- New screens are themed as they appear.\n",
+    "languages": {
+      "en": {
+        "name": "Dark Theme",
+        "description": "A dark theme for every menu, switched by the game's own Dark mode setting. Themes new screens too and solves text colour for real contrast."
+      },
+      "fr": {
+        "name": "Thème sombre",
+        "description": "Un thème sombre pour tous les menus, piloté par le réglage Mode sombre du jeu. Il habille aussi les nouveaux écrans et règle la couleur du texte pour un vrai contraste."
+      },
+      "it": {
+        "name": "Tema scuro",
+        "description": "Un tema scuro per ogni menu, controllato dall'impostazione Modalità scura del gioco. Applica il tema anche ai nuovi schermi e risolve il colore del testo per un contrasto reale."
+      },
+      "de": {
+        "name": "Dunkles Design",
+        "description": "Ein dunkles Design für jedes Menü, gesteuert von der Dunkelmodus-Einstellung des Spiels. Neue Bildschirme werden ebenfalls gestaltet und Textfarben für echten Kontrast gelöst."
+      },
+      "es": {
+        "name": "Tema oscuro",
+        "description": "Un tema oscuro para todos los menús, controlado por el ajuste Modo oscuro del juego. También aplica el tema a las pantallas nuevas y resuelve el color del texto para un contraste real."
+      },
+      "pt": {
+        "name": "Tema escuro",
+        "description": "Um tema escuro para todos os menus, controlado pela configuração Modo escuro do jogo. Também aplica o tema a telas novas e resolve a cor do texto para um contraste real."
+      },
+      "zh": {
+        "name": "深色主题",
+        "description": "为所有菜单提供深色主题，由游戏自带的深色模式设置控制。新出现的界面也会应用主题，并按真实对比度计算文字颜色。"
+      },
+      "ja": {
+        "name": "ダークテーマ",
+        "description": "ゲーム自身のダークモード設定で切り替わる、すべてのメニュー向けのダークテーマです。新しい画面にも適用し、実際のコントラストに合わせて文字色を決めます。"
+      },
+      "ko": {
+        "name": "다크 테마",
+        "description": "게임의 다크 모드 설정으로 전환되는 모든 메뉴용 다크 테마입니다. 새 화면에도 테마를 적용하고 실제 대비에 맞게 글자 색을 계산합니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/dark-theme%401.5.0/dark-theme.tfm",
     "sha256": "d8823ff3b5f936f17859ef174668e4263e9ed3254ec8118c65586b315683358e"
@@ -45,6 +121,44 @@
     ],
     "about": "# Death Markers\n\nA level that shows you where it keeps killing you.\n\nEvery time the toast dies, the mod records the spot and the cause. Deaths close together become one hotspot: a cause-coloured ring with the number of deaths in it, a glow that grows with the count, and a pulse while the spot is fresh. The marks stay for the next attempt.\n\nRight after a death, a recap card names the spot: how many times you have died there, what killed you and the total for the level.\n\nMarks are kept separately for each story level and community level, on this PC.\n\nA **Death Markers** button sits in the pause menu and opens the death and hotspot count for the level, a switch and a button to clear it. **M** toggles the markers; rebind it on the mod's **Keybinds** tab.\n\n## Settings\n\n- **Show death hotspots**, **heat glow** and **cause labels**.\n- **Show a recap after a death**.\n- **Group nearby deaths** from 20 to 140 pixels, and **deaths kept per level** from 10 to 100.\n- **Marker opacity** and **marker size**.\n- **Show the Death Markers panel** hides the pause-menu button while the markers stay.\n\nTurn them off in the mod's settings if you want a clean screen.\n",
     "changelog": "# Changelog\n\n## 1.4.0\n\n- All mod text is translated into the nine game languages.\n\n## 1.3.0\n\n- A gameplay hint for M that follows the markers' state.\n\n## 1.2.0\n\n- An on-screen Death Markers card with the death and hotspot count, a switch and a clear button.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Deaths now group into cause-coloured hotspots with a count, instead of one cross per death.\n- Hot glow scales with how many deaths are at that spot, and a fresh hotspot pulses.\n- A recap appears after every death: how many times you have died there, the cause and the level total.\n- Settings for hotspots, heat glow, cause labels, the recap, grouping distance, deaths kept, opacity and marker size.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Death Markers",
+        "description": "Mark where you died as cause-coloured hotspots with counts, and show a recap of the spot right after a death."
+      },
+      "fr": {
+        "name": "Marqueurs de mort",
+        "description": "Marque l’endroit de ta mort avec des points colorés et un compteur, et affiche un récapitulatif juste après la mort."
+      },
+      "it": {
+        "name": "Segni di morte",
+        "description": "Segna dove sei morto con punti colorati e contatori, e mostra un riepilogo subito dopo la morte."
+      },
+      "de": {
+        "name": "Todesmarkierungen",
+        "description": "Markiert, wo du gestorben bist, mit farbigen Hotspots und Zählern, und zeigt direkt nach dem Tod eine Zusammenfassung der Stelle."
+      },
+      "es": {
+        "name": "Marcas de muerte",
+        "description": "Marca dónde moriste con puntos de colores y contadores, y muestra un resumen justo después de morir."
+      },
+      "pt": {
+        "name": "Marcas de morte",
+        "description": "Marca onde você morreu com pontos coloridos e contadores, e mostra um resumo logo após a morte."
+      },
+      "zh": {
+        "name": "死亡标记",
+        "description": "用按死因着色的热区和计数标出你死亡的位置，并在死亡后立即显示该位置的回顾。"
+      },
+      "ja": {
+        "name": "死亡マーカー",
+        "description": "死んだ場所を原因別の色のホットスポットと回数で表示し、死んだ直後にその場所のまとめを出します。"
+      },
+      "ko": {
+        "name": "죽음 표시",
+        "description": "죽은 위치를 원인별 색상의 핫스팟과 횟수로 표시하고, 죽은 직후 그 위치의 요약을 보여 줍니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/death-markers%401.4.0/death-markers.tfm",
     "sha256": "f04f92b0672924af9e1510c3bc25fb8f4160930f10990e8a106f1faad6ab2199"
@@ -63,6 +177,44 @@
     ],
     "about": "# Frame Stepper\n\nStop time and look at one frame.\n\nA **Frame Stepper** button sits in the pause menu. Open it and use:\n\n- **Freeze** holds the simulation and the run clock still.\n- **Step 1** advances the small step, one 240 Hz frame by default.\n- **Step 10** advances the big step, ten by default.\n\nBecause the clock and the simulation are held together, hazards, movers and the toast all move by the same single step. Resume or load another level and the game carries on normally.\n\n## Keys\n\nEvery action has a key, and the defaults can be changed on the mod's **Keybinds** tab:\n\n- **F** freezes and resumes.\n- **.** steps one small frame.\n- **Shift + .** steps the big block.\n\nPressing a step key while the game is running freezes it first, so you never have to press two keys in order. The bottom-left hints show **F** while running, then **F**, **.** and **Shift + .** while frozen.\n\n## Ranked runs\n\nFreezing or stepping marks the current attempt as unranked. It is not sent to the leaderboard, does not write a personal best, and is not saved to the cloud. Loading a level, or restarting it, starts a fresh attempt that can be ranked again.\n\n## Settings\n\n- **Small step** and **big step** sizes, from 1 to 10 and 2 to 60 frames.\n- **Show the Frame Stepper panel** hides the pause-menu button while the mod and its keys stay on.\n",
     "changelog": "# Changelog\n\n## 1.6.0\n\n- All mod text is translated into the nine game languages.\n\n## 1.5.0\n\n- Freezing or stepping now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.\n- Loading a level starts a fresh, ranked attempt.\n\n## 1.4.0\n\n- Gameplay hints: F shows Freeze, then F Resume plus the step keys while frozen.\n\n## 1.3.0\n\n- Freezing now holds the simulation itself, so the game really stops during play instead of only the clock.\n- An on-screen Frame Stepper panel with Freeze, Step and Big step.\n- Keys for freeze and both step sizes, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Settings for the small and big step sizes.\n- Setting to hide the Frame Stepper panel while keeping the mod enabled.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Frame Stepper",
+        "description": "Freeze the simulation while you play and advance it one 240 Hz frame at a time, from the on-screen panel or a key of your choice."
+      },
+      "fr": {
+        "name": "Pas à pas",
+        "description": "Fige la simulation pendant la partie et avance d'une image à 240 Hz, depuis le panneau à l'écran ou une touche de ton choix."
+      },
+      "it": {
+        "name": "Passo a passo",
+        "description": "Blocca la simulazione mentre giochi e falla avanzare di un fotogramma a 240 Hz alla volta, dal pannello o da un tasto a scelta."
+      },
+      "de": {
+        "name": "Frame-Stepper",
+        "description": "Halte die Simulation im Spiel an und bewege sie Bild für Bild mit 240 Hz weiter, über das Panel oder eine Taste deiner Wahl."
+      },
+      "es": {
+        "name": "Paso a paso",
+        "description": "Congela la simulación mientras juegas y avanza una imagen de 240 Hz cada vez, desde el panel o con una tecla."
+      },
+      "pt": {
+        "name": "Passo a passo",
+        "description": "Congele a simulação durante o jogo e avance um quadro de 240 Hz por vez, pelo painel ou por uma tecla à sua escolha."
+      },
+      "zh": {
+        "name": "逐帧步进",
+        "description": "游戏时冻结模拟，并通过面板或自选按键每次前进一个 240 Hz 帧。"
+      },
+      "ja": {
+        "name": "フレームステッパー",
+        "description": "プレイ中にシミュレーションを停止し、画面上のパネルまたは選んだキーで 240 Hz の 1 フレームずつ進めます。"
+      },
+      "ko": {
+        "name": "프레임 스테퍼",
+        "description": "플레이 중 시뮬레이션을 멈추고 화면 패널이나 선택한 키로 240 Hz 프레임을 한 번에 하나씩 진행합니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/frame-stepper%401.6.0/frame-stepper.tfm",
     "sha256": "49a18484cf443ea3e9b5b6518bc6fe409f46412a9d34ee81b31afd01e8710599"
@@ -80,6 +232,44 @@
     ],
     "about": "# Hitbox Viewer\n\nSee the boxes the game actually collides with.\n\nEvery rectangle is read from the same helpers the game uses for collision, in world space through the same camera. The viewer does not estimate boxes from the art and does not change physics in any way.\n\nIt draws shelves, stoves, plates, butter, wardrobes and honey, jelly, drawers, barriers, forks, saws, the sky cutter, buttons, the goal's suction circle and the toast itself. Labels can be turned off.\n\n## Ranked runs\n\nShowing the boxes during an attempt marks it as unranked. It is not sent to the leaderboard, does not write a personal best, and is not saved to the cloud. Turn the boxes off before starting a level to keep the run ranked.\n\n## Settings\n\n- **Show collision boxes** and **Label hazards**.\n- **Show level geometry** for shelves and furniture; turn it off for hazards only.\n- **Show the toast box** and **Show the goal radius**.\n- **Box opacity** and **line width**.\n\nA **Hitbox Viewer** button sits in the pause menu and opens switches for the boxes, the labels and the level geometry. **H** toggles the boxes at any time; rebind it on the mod's **Keybinds** tab. It appears only during a level and hides itself while a menu is open.\n",
     "changelog": "# Changelog\n\n## 1.5.0\n\n- All mod text is translated into the nine game languages.\n\n## 1.4.0\n\n- Showing the boxes now marks the attempt as unranked. It is not sent to the leaderboard, does not write a personal best and is not saved to the cloud.\n- Loading a level with the boxes on, or turning them on during a run, marks that attempt.\n\n## 1.3.0\n\n- A gameplay hint for H that follows the boxes' state.\n\n## 1.2.0\n\n- An on-screen Hitbox Viewer panel with live switches for boxes, labels and level geometry.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Settings for level geometry, the toast box, the goal radius, box opacity and line width.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Hitbox Viewer",
+        "description": "Draw the collision boxes the game actually uses over the level, so you can see the real edges of every shelf and hazard."
+      },
+      "fr": {
+        "name": "Afficheur de hitbox",
+        "description": "Affiche les boîtes de collision réellement utilisées par le jeu par-dessus le niveau, pour voir les vraies limites de chaque étagère et de chaque danger."
+      },
+      "it": {
+        "name": "Visualizzatore hitbox",
+        "description": "Disegna sopra il livello le caselle di collisione che il gioco usa davvero, così vedi i bordi reali di ogni mensola e pericolo."
+      },
+      "de": {
+        "name": "Hitbox-Anzeige",
+        "description": "Zeichnet die Kollisionsboxen, die das Spiel wirklich benutzt, über das Level, damit du die echten Kanten jedes Regals und jeder Gefahr siehst."
+      },
+      "es": {
+        "name": "Visor de hitbox",
+        "description": "Dibuja sobre el nivel las cajas de colisión que el juego usa de verdad, para que veas los bordes reales de cada estante y peligro."
+      },
+      "pt": {
+        "name": "Visualizador de hitbox",
+        "description": "Desenha sobre a fase as caixas de colisão que o jogo realmente usa, para você ver as bordas reais de cada prateleira e perigo."
+      },
+      "zh": {
+        "name": "碰撞箱查看器",
+        "description": "在关卡上画出游戏真正使用的碰撞箱，让你看到每块架子和每个危险物的真实边缘。"
+      },
+      "ja": {
+        "name": "ヒットボックス表示",
+        "description": "ゲームが実際に使う当たり判定の箱をレベル上に描き、棚や危険物の本当の端を見えるようにします。"
+      },
+      "ko": {
+        "name": "히트박스 뷰어",
+        "description": "게임이 실제로 사용하는 충돌 상자를 레벨 위에 그려, 모든 선반과 위험물의 실제 경계를 볼 수 있습니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/hitbox-viewer%401.5.0/hitbox-viewer.tfm",
     "sha256": "c97baca65fd3057b387b7207bc3bcf5a8a1232edd51e6b5c177c85e58927b547"
@@ -97,6 +287,44 @@
     ],
     "about": "# Personal Ghost\n\nRace the best run you have already done.\n\nThe game records a ghost for every attempt but only draws the ones the server sends back. This mod keeps your fastest attempt per story level on this PC and draws it with the game's own ghost layer, right after the leaderboard ghost, so both are visible at once.\n\nBoth ghosts use the same timer and the same track. The leaderboard ghost keeps its own name and skin; yours is labelled with your best time.\n\nNothing is uploaded. The ghost is stored locally and replaced only when you beat your own time.\n\nA **Personal Ghost** button sits in the pause menu and opens a popup with this level's best time, a switch and a button to clear it. **G** toggles your ghost; rebind it on the mod's **Keybinds** tab.\n\n## Settings\n\n- **Race your best run** turns your ghost on or off.\n- **Show the best time above the ghost** removes the label when several ghosts overlap.\n- **Match the leaderboard ghost skin** dresses your ghost like the leaderboard one you are racing.\n- **When to show your ghost** can be every attempt or only while racing a leaderboard ghost.\n- **Show the Personal Ghost panel** hides the pause-menu button while the ghost and **G** stay.\n\nTurn it off in the mod's settings to play without it.\n",
     "changelog": "# Changelog\n\n## 1.5.0\n\n- All mod text is translated into the nine game languages.\n\n## 1.4.0\n\n- A gameplay hint for G that follows the ghost's state.\n\n## 1.3.0\n\n- An on-screen Personal Ghost card with this level's best time, a switch and a clear button.\n- A toggle key, rebindable from the mod's Keybinds tab.\n\n## 1.2.0\n\n- Settings to hide the time label and match the leaderboard ghost skin.\n- Setting to show your ghost only while racing a leaderboard ghost.\n\n## 1.1.0\n\n- Your ghost is now drawn alongside the leaderboard ghost instead of replacing it, so both are visible at once.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Personal Ghost",
+        "description": "Race a translucent ghost of your own best local run on any story level, alongside the leaderboard ghost, without uploading anything."
+      },
+      "fr": {
+        "name": "Fantôme personnel",
+        "description": "Affrontez le fantôme translucide de votre meilleur essai local sur chaque niveau histoire, à côté du fantôme du classement, sans rien envoyer."
+      },
+      "it": {
+        "name": "Fantasma personale",
+        "description": "Sfida il fantasma traslucido del tuo miglior tentativo locale su ogni livello storia, accanto al fantasma della classifica, senza caricare nulla."
+      },
+      "de": {
+        "name": "Persönlicher Geist",
+        "description": "Tritt auf jedem Story-Level gegen einen durchscheinenden Geist deines besten lokalen Laufs an, zusammen mit dem Bestenlisten-Geist, ohne etwas hochzuladen."
+      },
+      "es": {
+        "name": "Fantasma personal",
+        "description": "Compite contra un fantasma translúcido de tu mejor intento local en cualquier nivel de la historia, junto al fantasma de la clasificación, sin subir nada."
+      },
+      "pt": {
+        "name": "Fantasma pessoal",
+        "description": "Corra contra um fantasma translúcido do seu melhor resultado local em qualquer fase da história, ao lado do fantasma do ranking, sem enviar nada."
+      },
+      "zh": {
+        "name": "个人幽灵",
+        "description": "在任意剧情关卡中，与你自己最佳本地记录的半透明幽灵并肩竞速，同时保留排行榜幽灵，且不会上传任何内容。"
+      },
+      "ja": {
+        "name": "パーソナルゴースト",
+        "description": "どのストーリーレベルでも、自分のベストローカル記録の半透明ゴーストと並んで、ランキングゴーストと一緒に走れます。アップロードはしません。"
+      },
+      "ko": {
+        "name": "개인 고스트",
+        "description": "모든 스토리 레벨에서 자신의 최고 로컬 기록 고스트를 반투명하게 표시해 리더보드 고스트와 함께 달립니다. 아무것도 업로드하지 않습니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/personal-ghost%401.5.0/personal-ghost.tfm",
     "sha256": "e30a28671d1840444dd4b2b9fe5280f4692ab0789f657efef314e013d309e9b2"
@@ -114,6 +342,44 @@
     ],
     "about": "# Practice Mode\n\nLearn a level without putting a checkpoint-assisted time on a board.\n\n## Where the controls are\n\nA **Practice Mode** button sits in the pause menu and opens a popup with all the controls:\n\n- **Practice: On / Off** turns the mode on or off. Turning it off restores progression and resets the level, so you start in the toaster again.\n- **Place checkpoint** records where the toast is right now.\n- **Checkpoints** opens the list. Click any checkpoint to jump to it.\n- **Clear checkpoints** empties the list for the current attempt.\n\nThere are also keys, and the defaults can be changed on the mod's **Keybinds** tab:\n\n- **F8** turns practice on or off.\n- **F9** places a checkpoint.\n- **F10** opens the checkpoint list; Escape closes it.\n\n## Settings\n\n- **Place checkpoints automatically**, with the distance and time gap for auto placement.\n- **Pause while the checkpoint list is open.**\n- **Show Practice Mode in the mods menu** hides the pause-menu button while F8, F9 and F10 keep working.\n- **Timer text in practice** changes what the run clock says, up to 24 characters.\n\n## What a checkpoint holds\n\nA checkpoint is not just the toast position. It records the whole attempt:\n\n- the toast, its pose, rest state and trail;\n- the simulation clock the moving hazards are drawn from, so stoves, shelves, drawers and forks go back to the same phase;\n- pressed buttons and opened barriers, broken plates, saw room progress, the sky cutter and the boss;\n- the run timer, flips and camera.\n\nJumping to **Start** restarts the level from the toaster, which is the cleanest full reset.\n\n## Auto checkpoints\n\nWith **Place checkpoints automatically** on, a checkpoint is only placed when a landing actually moves the run forward:\n\n- the toast has travelled at least the configured distance from the last checkpoint, or\n- it landed on a different surface, or\n- it reached a new screen.\n\nThere is also a minimum gap between automatic placements, and no placement for a moment after a jump. Landing on the same shelf over and over does not fill the list.\n\n## Honesty rules\n\nWhile practice is on:\n\n- no times or ghosts are uploaded to the leaderboard;\n- no personal best is written;\n- no crumbs, unlocks, cosmetics or clear achievements are paid;\n- the result screen says **Practice run · not saved, not uploaded**.\n\nTurning practice off restores the progression values from the moment it was switched on, then resets the level. Progress you already had is kept.\n\n## Notes\n\n- Practice Mode is for story levels. Endless and races are refused because a checkpoint changes what those modes mean.\n- Butter marks on the floor are cosmetic and are cleared on a jump.\n- A checkpoint belongs to one attempt. Restarting the level while practice is on clears the list and adds a fresh Start.\n",
     "changelog": "# Changelog\n\n## 1.4.0\n\n- Every player-facing text follows the language chosen in the game. All nine\ngame languages are packed into the .tfm.\n\n## 1.3.0\n\n- The pause-menu popup now holds all four controls, including Clear checkpoints. The separate Practice dock on the left is gone.\n- F9 and F10 hints appear only while practice is on; F8 stays visible so practice can be started from the level.\n\n## 1.2.0\n\n- An on-screen Practice card with Practice, Place checkpoint and Checkpoints buttons.\n- Practice, checkpoint and checkpoint-list keys, rebindable from the mod's Keybinds tab.\n\n## 1.1.0\n\n- Setting to hide the Practice panel in the pause menu while leaving practice working.\n- Setting for the timer text shown while practice is on.\n\n## 1.0.0\n\n- Practice panel in the pause menu with Practice on/off, Place checkpoint, Checkpoints and Clear checkpoints. No mod keybinds.\n- Multiple checkpoints with a clickable jump list.\n- Full level-state snapshot: toast, clock, stoves, drawers, forks, buttons, barriers, plates, saws, sky cutter and boss.\n- Auto checkpoints that only fire when a landing makes real progress.\n- The run timer is replaced with **Practice Mode** while practice is on.\n- Uploads, personal bests, crumbs, unlocks and clear achievements are blocked while practice is on.\n- Leaving practice restores progression and resets the level to the toaster.\n",
+    "languages": {
+      "en": {
+        "name": "Practice Mode",
+        "description": "Multiple checkpoints with a jump list, full level-state restore, an auto-checkpoint rule, and no uploads or best times while it is on."
+      },
+      "fr": {
+        "name": "Mode entraînement",
+        "description": "Plusieurs points de contrôle avec une liste de sauts, restauration complète de l'état du niveau, une règle de points automatiques, et aucun envoi ni meilleur temps tant qu'il est actif."
+      },
+      "it": {
+        "name": "Modalità pratica",
+        "description": "Più checkpoint con una lista di salti, ripristino completo dello stato del livello, una regola per i checkpoint automatici e nessun invio o miglior tempo mentre è attiva."
+      },
+      "de": {
+        "name": "Übungsmodus",
+        "description": "Mehrere Checkpoints mit Sprungliste, vollständige Wiederherstellung des Levelzustands, eine Regel für automatische Checkpoints und keine Uploads oder Bestzeiten, solange er an ist."
+      },
+      "es": {
+        "name": "Modo práctica",
+        "description": "Varios puntos de control con una lista de saltos, restauración completa del estado del nivel, una regla de puntos automáticos y ninguna subida ni mejor tiempo mientras está activo."
+      },
+      "pt": {
+        "name": "Modo treino",
+        "description": "Vários checkpoints com uma lista de saltos, restauração completa do estado da fase, uma regra de checkpoints automáticos e nenhum envio ou melhor tempo enquanto ele está ativo."
+      },
+      "zh": {
+        "name": "练习模式",
+        "description": "多个检查点与跳转列表、完整的关卡状态恢复、自动检查点规则；开启时不保存成绩、不上传。"
+      },
+      "ja": {
+        "name": "練習モード",
+        "description": "ジャンプリスト付きの複数チェックポイント、レベル状態の完全復元、自動チェックポイントの規則。オンの間はアップロードもベストタイムもありません。"
+      },
+      "ko": {
+        "name": "연습 모드",
+        "description": "점프 목록이 있는 여러 체크포인트, 레벨 상태 전체 복원, 자동 체크포인트 규칙. 켜져 있는 동안에는 업로드와 최고 기록이 없습니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/practice-mode%401.4.0/practice-mode.tfm",
     "sha256": "10da985e9dccb93e3f87fe54b5cb0081b23f7d5792f39cab024fcb8e3bfde418"
@@ -131,6 +397,44 @@
     ],
     "about": "# Slow Motion\n\nPractice a hard section at a speed you can follow.\n\nThe game runs on one fixed-step clock, so slowing it slows everything together: the toast, drawers, forks, stoves, saws, ghosts and the run timer. There is no second clock and no drift.\n\nA **Slow Motion** button sits in the pause menu and opens a popup: a switch between normal and your practice speed, plus slower and faster buttons and a speed slider. Below 100% this is a practice tool, so leaderboard and PlayFab sends are dropped for those runs. At 100% it is exactly the normal game again.\n\n## Keys\n\nEvery action has a key, and the defaults can be changed on the mod's **Keybinds** tab:\n\n- **V** switches between 100% and the practice speed.\n- **[** slows down by 10%.\n- **]** speeds up by 10%.\n\n## Settings\n\n- **Game speed** from 25% to 100%.\n- **Speed the toggle uses**, so one key always lands on the speed you want.\n- **Show the Slow Motion panel** hides the pause-menu button while the keys stay on.\n- **Return to 100% after a death** when you want one slow look at a section at a time.\n",
     "changelog": "# Changelog\n\n## 1.5.0\n\n- All mod text is translated into the nine game languages: English, French,\n  Italian, German, Spanish, Simplified Chinese, Japanese, Korean and Brazilian\n  Portuguese.\n\n## 1.4.0\n\n- Gameplay hints: V shows the toggle, and [ and ] appear only while the speed is below 100%.\n\n## 1.3.0\n\n- Slowing now takes fewer simulation steps per second, so the toast and every hazard really do move slower and the run timer slows with them.\n- Removed the corner speed badge.\n- The pause-menu button opens the speed controls in a popup.\n\n## 1.2.0\n\n- An on-screen Slow Motion panel with a normal/practice switch, slower and faster buttons and a speed slider.\n- Toggle, slow down and speed up keys, rebindable from the mod's Keybinds tab.\n- A setting for the speed the toggle lands on.\n\n## 1.1.0\n\n- Speed badge in the corner while the game runs below normal speed.\n- Setting to return to 100% after a death.\n- Settings for the badge.\n\n## 1.0.0\n\n- First release.\n",
+    "languages": {
+      "en": {
+        "name": "Slow Motion",
+        "description": "Play at a slower speed for practice. Physics, hazards and the run timer slow together, and uploads are blocked below normal speed."
+      },
+      "fr": {
+        "name": "Ralenti",
+        "description": "Joue plus lentement pour t'entraîner. La physique, les dangers et le chrono ralentissent ensemble, et les envois sont bloqués sous la vitesse normale."
+      },
+      "it": {
+        "name": "Rallentatore",
+        "description": "Gioca più lentamente per allenarti. Fisica, pericoli e cronometro rallentano insieme, e gli invii sono bloccati sotto la velocità normale."
+      },
+      "de": {
+        "name": "Zeitlupe",
+        "description": "Spiele zum Üben langsamer. Physik, Gefahren und die Laufzeit werden gemeinsam langsamer, und unter normaler Geschwindigkeit werden Uploads blockiert."
+      },
+      "es": {
+        "name": "Cámara lenta",
+        "description": "Juega más despacio para practicar. La física, los peligros y el cronómetro se ralentizan juntos, y los envíos se bloquean por debajo de la velocidad normal."
+      },
+      "pt": {
+        "name": "Câmera lenta",
+        "description": "Jogue mais devagar para praticar. A física, os perigos e o cronômetro ficam mais lentos juntos, e os envios são bloqueados abaixo da velocidade normal."
+      },
+      "zh": {
+        "name": "慢动作",
+        "description": "以较慢速度练习。物理、危险和计时器会一起变慢，低于正常速度时上传会被阻止。"
+      },
+      "ja": {
+        "name": "スローモーション",
+        "description": "練習用にゆっくり遊べます。物理、危険、タイマーが一緒に遅くなり、通常速度より下ではアップロードが止まります。"
+      },
+      "ko": {
+        "name": "슬로우 모션",
+        "description": "연습을 위해 더 느리게 플레이합니다. 물리, 위험 요소, 타이머가 함께 느려지고, 일반 속도 아래에서는 업로드가 차단됩니다."
+      }
+    },
     "icon": "assets/toastie-256.png",
     "download": "https://github.com/toastieloader/mods/releases/download/slow-motion%401.5.0/slow-motion.tfm",
     "sha256": "1c83bfd0e58b97303838192f1ae147aa5ea798c5d99b4bb19c394a650d63dcf9"

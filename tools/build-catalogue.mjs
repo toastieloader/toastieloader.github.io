@@ -205,12 +205,40 @@ const realAuthor = (value) => {
   return !author || /^(you|your name)$/i.test(author) ? 'toastieloader' : author;
 };
 
+// Every mod carries lang/<code>.json for the nine game languages. The site
+// uses the title and description from each table, so the catalogue can follow
+// the browser language without a second copy of the text.
+const LANG_CODES = ['en', 'fr', 'it', 'de', 'es', 'pt', 'zh', 'ja', 'ko'];
+
+function readLangTable(assets, code) {
+  const asset = assets?.[`lang/${code}.json`];
+  if (!asset?.base64) return null;
+  try {
+    const value = JSON.parse(Buffer.from(asset.base64, 'base64').toString('utf8'));
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 const mods = [];
 for (const file of readdirSync(TFM_DIR).sort()) {
   if (!file.toLowerCase().endsWith('.tfm')) continue;
   const bytes = readFileSync(path.join(TFM_DIR, file));
   const data = unpack(bytes);
   const id = data.name;
+  const languages = {};
+  for (const code of LANG_CODES) {
+    const table = readLangTable(data.assets, code);
+    if (!table) continue;
+    const name = String(table['meta.title'] || '').trim();
+    const description = String(table['meta.description'] || '').trim();
+    if (!name && !description) continue;
+    languages[code] = {
+      name: name || data.title || data.name,
+      description: description || data.description || '',
+    };
+  }
   mods.push({
     id,
     file,
@@ -225,6 +253,7 @@ for (const file of readdirSync(TFM_DIR).sort()) {
     changelog: data.changelog || '',
     icon: data.icon || '',
     assets: data.assets || {},
+    languages,
   });
 }
 
@@ -260,6 +289,7 @@ const catalogue = mods.map((mod) => ({
   tags: mod.tags,
   about: mod.about,
   changelog: mod.changelog,
+  languages: mod.languages,
   icon: mod.iconPath,
   download: mod.download,
   sha256: mod.sha256,
@@ -299,7 +329,8 @@ const page = (mod) => `<!doctype html>
   <meta name="twitter:image" content="${SITE}/assets/og.jpg">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../styles.css?v=10">
+  <script src="../assets/mod-language.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -330,14 +361,14 @@ const page = (mod) => `<!doctype html>
   </div>
 </header>
 
-<main class="shell mod-page">
+<main class="shell mod-page" data-mod-id="${escapeHtml(mod.id)}">
   <p class="crumb"><a href="../mods.html">Mods</a></p>
 
   <div class="mod-layout">
     <aside class="mod-side">
       <img class="mod-logo big" src="../${mod.iconPath}" alt="">
       <div>
-        <h1>${escapeHtml(mod.name)} <span class="pill">${escapeHtml(mod.version)}</span></h1>
+        <h1><span data-mod-name>${escapeHtml(mod.name)}</span> <span class="pill">${escapeHtml(mod.version)}</span></h1>
         <p class="mod-meta">by ${escapeHtml(mod.author)}</p>
         <p class="mod-desc">${escapeHtml(mod.description)}</p>
       </div>

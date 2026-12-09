@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="Toast Flipper mods">
   <meta name="twitter:description" content="Every mod for Toast Flipper, with what it does and a direct download.">
   <meta name="twitter:image" content="https://toastieloader.github.io/assets/og.jpg">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- catalogue:itemlist:start -->
   <script type="application/ld+json">
   {
@@ -84,6 +84,7 @@
   </script>
   <!-- catalogue:itemlist:end -->
   <script src="assets/authoring.js" defer></script>
+  <script src="assets/mod-language.js"></script>
 </head>
 <body>
 
@@ -311,11 +312,16 @@
 
   // The name, the maker, the description, the tags, the about page and the
   // whole changelog are searchable, because they all come from the mod itself.
-  const haystack = (mod) =>
-    [mod.name, mod.id, mod.author, mod.description, tagsOf(mod).join(' '), mod.about, mod.changelog]
+  const textOf = (mod) =>
+    mod.languages?.[window.modLanguage] || { name: mod.name, description: mod.description };
+
+  const haystack = (mod) => {
+    const text = textOf(mod);
+    return [text.name, text.description, mod.name, mod.id, mod.author, mod.description, tagsOf(mod).join(' '), mod.about, mod.changelog]
       .filter(Boolean)
       .join(' ')
       .toLowerCase();
+  };
 
   // A card carries one tag and, when it has more, how many are left. The tag
   // that is shown is the first one, so the same mod always reads the same way.
@@ -328,22 +334,25 @@
     return `<span class="tag-pill" title="${escape(tags.join(', '))}">${first}${rest}</span>`;
   };
 
-  const card = (mod) => `
+  const card = (mod) => {
+    const text = textOf(mod);
+    return `
     <article class="mod-card">
       <div class="mod-top">
         <img class="mod-logo" src="${escape(mod.icon)}" alt="">
         <div class="mod-title">
-          <h3><a href="mods/${encodeURIComponent(mod.id)}.html">${escape(mod.name)}</a></h3>
+          <h3><a href="mods/${encodeURIComponent(mod.id)}.html">${escape(text.name)}</a></h3>
           <p class="mod-sub">v${escape(mod.version)} &middot; by ${escape(mod.author)}</p>
         </div>
       </div>
-      <p class="mod-desc" title="${escape(mod.description)}">${escape(mod.description)}</p>
+      <p class="mod-desc" title="${escape(text.description)}">${escape(text.description)}</p>
       ${tagPill(tagsOf(mod))}
       <div class="mod-foot">
         <a class="btn small" href="${escape(mod.download)}" download>Download</a>
         <a class="mod-link" href="mods/${encodeURIComponent(mod.id)}.html">What it includes</a>
       </div>
     </article>`;
+  };
 
   function drawFilterTags() {
     const all = [...new Set(mods.flatMap(tagsOf))];
@@ -378,6 +387,8 @@
 
     drawFilterTags();
   }
+
+  document.addEventListener('mod-language-change', draw);
 
   // A pill filters by exactly its tag. The button in the toolbar keeps that
   // list visible, so clearing it does not mean finding the pill again.
