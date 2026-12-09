@@ -31,7 +31,7 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Windows",
     "description": "A mod loader for Toast Flipper. It starts the game with the mods in a folder and leaves the game files alone.",
-    "softwareVersion": "1.7.0",
+    "softwareVersion": "1.8.0",
     "url": "https://toastieloader.github.io/",
     "downloadUrl": "https://github.com/toastieloader/installer/releases/latest/download/ToastieSetup.exe",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -71,7 +71,7 @@
       <p class="facts">
         <span>Windows</span>
         <span>Free</span>
-        <span>Version 1.7.0</span>
+        <span>Version 1.8.0</span>
       </p>
     </div>
     <div class="hero-art">
@@ -129,30 +129,31 @@
 
   <section data-reveal id="whats-new">
     <div class="section-head">
-      <p class="eyebrow">New in 1.7.0</p>
-      <h2>Mod files are sealed in layers</h2>
-      <p class="sub">Every build is packed into a binary container and sealed part by part before it ships. There is no readable text in a <code>.tfm</code>, and a file changed after it was built is refused. The name is unchanged. Files packed by an earlier Toastie need downloading again.</p>
+      <p class="eyebrow">New in 1.8.0</p>
+      <h2>The Mods screen speaks your language</h2>
+      <p class="sub">Toastie follows the language you chose in the game. The Mods screen, mod names, descriptions, About pages and changelogs use the same nine languages.</p>
     </div>
     <div class="grid grid-3">
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
-            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3a15 15 0 0 1 0 18"></path>
+            <path d="M12 3a15 15 0 0 0 0 18"></path>
           </svg>
         </div>
-        <h3>Sealed builds</h3>
-        <p>Each part of a <code>.tfm</code> is compressed and encrypted with AES-256-GCM, so a download no longer exposes the mod's code or its files.</p>
+        <h3>Nine languages</h3>
+        <p>English, French, Italian, German, Spanish, Simplified Chinese, Japanese, Korean and Brazilian Portuguese.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l7 3v5c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"></path>
-            <path d="m9 12 2 2 4-4"></path>
+            <path d="M4 5h16v11H9l-5 4z"></path>
           </svg>
         </div>
-        <h3>Checked for changes</h3>
-        <p>Every build is authenticated. A single changed byte makes the loader refuse the file instead of running half a mod.</p>
+        <h3>Mod text follows the game</h3>
+        <p>A mod carries its own translations, so its name, description, About page and changelog change with the game language.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">
@@ -161,8 +162,8 @@
             <path d="M14 3v6h6"></path>
           </svg>
         </div>
-        <h3>Still one file</h3>
-        <p>The name, the folder and the download button are unchanged. Mods built before this update still load.</p>
+        <h3>No extra download</h3>
+        <p>Every language is inside the same <code>.tfm</code> file and the loader. The file name and the mods folder stay the same.</p>
       </article>
     </div>
   </section>
