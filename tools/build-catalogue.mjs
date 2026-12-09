@@ -374,8 +374,6 @@ const page = (mod) => `<!doctype html>
     <nav>
       <a href="../mods.html" aria-current="page">Mods</a>
       <a href="../docs/install.html">Install</a>
-      <a href="../docs/cli.html">CLI</a>
-      <a href="../docs/mod-api.html">Mod API</a>
       <a href="https://github.com/toastieloader">GitHub</a>
     </nav>
   </div>
