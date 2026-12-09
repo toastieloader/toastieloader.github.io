@@ -106,6 +106,10 @@ function inline(text) {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 }
 
+// The About page and the changelog each start with their own title. The page
+// already has a heading above the text, so the first title is removed.
+const stripFirstHeading = (text) => String(text || '').replace(/^#\s+.*(?:\r?\n)+/, '');
+
 // A small markdown reader for the ABOUT and CHANGELOG files that travel inside
 // each mod, so they arrive on the site as real headings, lists and paragraphs.
 function markdown(source, { dropTitle = '' } = {}) {
@@ -221,6 +225,7 @@ function readLangTable(assets, code) {
   }
 }
 
+const modText = {};
 const mods = [];
 for (const file of readdirSync(TFM_DIR).sort()) {
   if (!file.toLowerCase().endsWith('.tfm')) continue;
@@ -239,6 +244,19 @@ for (const file of readdirSync(TFM_DIR).sort()) {
       description: description || data.description || '',
     };
   }
+  const texts = {};
+  for (const code of LANG_CODES) {
+    const table = readLangTable(data.assets, code);
+    if (!table) continue;
+    const about = String(table['meta.about'] || '');
+    const changelog = String(table['meta.changelog'] || '');
+    if (!about && !changelog) continue;
+    texts[code] = {
+      about: markdown(stripFirstHeading(about)),
+      changelog: markdown(stripFirstHeading(changelog)),
+    };
+  }
+  modText[id] = texts;
   mods.push({
     id,
     file,
@@ -297,6 +315,8 @@ const catalogue = mods.map((mod) => ({
 
 writeFileSync(path.join(ROOT, 'assets', 'data', 'mods.json'), `${JSON.stringify(catalogue, null, 2)}\n`, 'utf8');
 console.log(`assets/data/mods.json  ${catalogue.length} mods`);
+writeFileSync(path.join(ROOT, 'assets', 'data', 'mod-text.json'), `${JSON.stringify(modText, null, 2)}\n`, 'utf8');
+console.log(`assets/data/mod-text.json  ${Object.keys(modText).length} mods`);
 
 const tagLinks = (tags) =>
   tags.length
